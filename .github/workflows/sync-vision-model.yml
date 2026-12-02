@@ -39,20 +39,21 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.RAINYUN_MIRROR_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.RAINYUN_MIRROR_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: us-east-1
-          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
-          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
-          AWS_RETRY_MODE: standard
-          AWS_MAX_ATTEMPTS: 5
         run: |
           hash=$(cat latest.sha256)
           public=https://qinbridge-scores-cn.cn-nb1.rains3.com/models/genshin-keys
-          aws configure set default.s3.addressing_style path
           upload() {
-            aws --endpoint-url https://cn-nb1.rains3.com s3api put-object --bucket qinbridge-scores-cn \
-              --key "models/genshin-keys/$1" --body "$1" --content-type "$2" --cache-control "$3" >/dev/null
+            local checksum
+            checksum=$(sha256sum "$1" | cut -d' ' -f1)
+            curl --fail --show-error --silent --http1.1 --connect-timeout 15 --max-time 150 \
+              --retry 2 --retry-max-time 180 --aws-sigv4 aws:amz:us-east-1:s3 \
+              --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" --header 'Expect:' \
+              --header "x-amz-content-sha256: $checksum" --header "Content-Type: $2" \
+              --header "Cache-Control: $3" --upload-file "$1" "$public/$1"
           }
-          upload "$hash.onnx" application/octet-stream 'public,max-age=31536000,immutable'
+          if ! upload "$hash.onnx" application/octet-stream 'public,max-age=31536000,immutable'; then
+            echo '::warning::PUT failed. Checking whether the identical immutable object already exists.'
+          fi
           curl -fsSL --retry 3 "$public/$hash.onnx" -o "$RUNNER_TEMP/model.onnx"
           echo "$hash  $RUNNER_TEMP/model.onnx" | sha256sum --check
           upload latest.sha256 text/plain no-cache

@@ -1,6 +1,6 @@
 {
   "format": "qinbridge.score",
-  "version": 3,
+  "releases": "midi",
   "title": "MIDI protocol test",
   "sourceUrl": "",
   "scoreText": "",

@@ -16,7 +16,7 @@
 
 ---
 
-琴桥的独立乐谱仓库。每份 `.qinscore` 保存一首曲子的谱面、BPM、拍号和演奏设置；带文件控制的文件为 `version: 2`，用 `playbackControl` 接管部分播放参数，普通文件保持 `version: 1`。更新曲库无需重新安装软件；下载到本地后，也可以离线使用。
+琴桥的独立乐谱仓库。每份 `.qinscore` 保存一首曲子的谱面与演奏设置。文字谱和 MIDI 谱分别使用 `"releases": "text"` 和 `"releases": "midi"`。更新曲库无需重新安装软件；下载到本地后，也可以离线使用。
 
 ## 参与琴桥
 
@@ -34,7 +34,7 @@
 
 **从仓库下载**：选择下面的入口，打开 `.qinscore` 文件后点击 **Download raw file**，再到琴桥的「曲谱文件」页面导入。
 
-`version: 2`（含 `playbackControl`）的固定控制文件需要琴桥 0.10.0 起；按小节变速 `tempoMap` 仍属于 v2，需要 0.11.0 起，支持渐慢、渐快与保持速度，参见[示例](examples/tempo-map.qinscore)。当前为本地测试包。旧版会明确拒绝不支持的版本或字段，不会静默忽略控制。
+文字谱可通过 `playbackControl` 接管播放设置。按小节变速支持渐慢、渐快与保持速度，见[变速示例](examples/text/tempo-map.qinscore)。新版安卓和 PC 客户端按内容读取过去的 v1、v2、v3 曲谱。
 
 | 中文曲库 | English library | 整库下载 |
 | --- | --- | --- |
@@ -61,17 +61,29 @@ GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文�
 
 ## 写出第一份乐谱
 
-推荐先在琴桥中编辑、试听并导出，再提交到仓库。也可以从下面的示例开始；前两个入门示例保持 `version: 1`：
+推荐先在琴桥中编辑、试听并导出，再提交到仓库。
 
 | 文档 / 示例 | 你能找到什么 |
 | --- | --- |
 | [贡献指南](CONTRIBUTING.md) | 文件放在哪里、如何更新目录、怎样发起 PR |
 | [格式说明](docs/SCORE-FORMAT.md) | 完整 JSON 示例、数字谱与键盘谱、节奏参数 |
-| [数字谱示例](examples/numbers.qinscore) | 可导入的入门练习，包含单音、和弦、琶音与休止 |
-| [键盘谱示例](examples/keyboard.qinscore) | 同一练习的键盘记谱版本 |
-| [文件控制示例](examples/file-controlled.qinscore) | 自编短音阶，演示 `version: 2` 只接管部分播放参数 |
+| [数字谱示例](examples/text/numbers.qinscore) | 可导入的入门练习，包含单音、和弦、琶音与休止 |
+| [键盘谱示例](examples/text/keyboard.qinscore) | 同一练习的键盘记谱版本 |
+| [文件控制示例](examples/text/file-controlled.qinscore) | 自编短音阶，演示如何接管部分播放参数 |
+| [MIDI 示例](examples/midi/midi.qinscore) | 保留原始音符、音轨及速度的单音曲谱 |
 
-示例放在 `examples/`，供阅读和导入练习，不计入正式在线曲库。
+## 仓库结构
+
+| 路径 | 内容 |
+| --- | --- |
+| `scores/zh-CN/` 和 `scores/en-US/` | 正式曲谱与同名来源说明 |
+| `catalog.json` | 客户端使用的曲目索引，由曲谱文件生成 |
+| `examples/text/` 和 `examples/midi/` | 格式示例，供下载练习 |
+| `docs/` 和 `authorizations/` | 格式说明、溯源记录及授权凭证 |
+| `tools/` 和 `.github/workflows/` | 校验、索引生成和镜像同步 |
+| `models/` | 独立发布的视觉识别模型资源 |
+
+已上线曲目的路径、索引 ID 和文件内容已保留，已安装的旧客户端可继续下载。使用新字段的示例需要新版客户端。
 
 ## 问题与建议
 
@@ -87,11 +99,11 @@ GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文�
 
 ## 校验与合并
 
-支持文字谱 v1、文件控制文字谱 v2 和琴桥 0.12.0 起的 MIDI v3。MIDI 保留原始音符、音轨、速度与拍号数据；[格式与示例](docs/SCORE-FORMAT.md#midi-v3琴桥-0120-起)说明了类型、范围及兼容要求。曲库索引仍为 catalog v1。
+[格式与示例](docs/SCORE-FORMAT.md)说明了文字谱、MIDI、可选播放控制与兼容规则。曲库索引沿用原有协议。
 
-提交 PR 后，GitHub Actions 会并行检查 JSON 格式、版本、`playbackControl`、谱面、参数范围和目录一致性。**仅修改乐谱、目录及可选随谱来源说明，通过检查且满足分支保护规则的非草稿 PR，会由机器人批准并合并。**
+提交 PR 后，GitHub Actions 会并行检查 JSON 格式、曲谱类型、`playbackControl`、谱面、参数范围和目录一致性。**仅修改乐谱、目录及可选随谱来源说明，通过检查且满足分支保护规则的非草稿 PR，会由机器人批准并合并。**
 
-校验器只将乐谱作为数据读取，不执行提交中的脚本；“由脚本控制”仅是界面文案，不是可执行脚本。工作流、校验器、文档等变更由维护者审核；校验器对 v2 的支持必须先作为基础设施变更合入 `main`，之后才接收 v2 正式曲谱 PR。具体范围、限制和失败处理见[贡献指南](CONTRIBUTING.md#checks)。
+校验器只将乐谱作为数据读取，不执行提交中的脚本；“由脚本控制”仅是界面文案，不是可执行脚本。工作流、校验器和文档变更由维护者审核。具体范围、限制和失败处理见[贡献指南](CONTRIBUTING.md#checks)。
 
 ## 许可与来源
 

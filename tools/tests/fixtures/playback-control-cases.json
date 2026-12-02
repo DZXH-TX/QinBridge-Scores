@@ -309,8 +309,19 @@
   },
   {
     "name": "version_one_with_control",
-    "valid": false,
-    "json": "{\"format\":\"qinbridge.score\",\"version\":1,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}"
+    "valid": true,
+    "json": "{\"format\":\"qinbridge.score\",\"version\":1,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}",
+    "effective": {
+      "bpm": 80,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4,
+      "timing": "SpaceGrid",
+      "arpeggioMilliseconds": 18,
+      "minimumTriggerIntervalMilliseconds": 150,
+      "gate": 0.72,
+      "ignoreMeasureNumbers": false
+    }
   },
   {
     "name": "version_one_null_control",
@@ -319,8 +330,19 @@
   },
   {
     "name": "version_two_missing_control",
-    "valid": false,
-    "json": "{\"format\":\"qinbridge.score\",\"version\":2,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150}}"
+    "valid": true,
+    "json": "{\"format\":\"qinbridge.score\",\"version\":2,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150}}",
+    "effective": {
+      "bpm": 120,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4,
+      "timing": "SpaceGrid",
+      "arpeggioMilliseconds": 18,
+      "minimumTriggerIntervalMilliseconds": 150,
+      "gate": 0.72,
+      "ignoreMeasureNumbers": false
+    }
   },
   {
     "name": "version_two_null_control",
@@ -329,23 +351,67 @@
   },
   {
     "name": "unknown_version",
-    "valid": false,
-    "json": "{\"format\":\"qinbridge.score\",\"version\":3,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}"
+    "valid": true,
+    "json": "{\"format\":\"qinbridge.score\",\"version\":3,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}",
+    "effective": {
+      "bpm": 80,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4,
+      "timing": "SpaceGrid",
+      "arpeggioMilliseconds": 18,
+      "minimumTriggerIntervalMilliseconds": 150,
+      "gate": 0.72,
+      "ignoreMeasureNumbers": false
+    }
   },
   {
     "name": "fractional_version",
-    "valid": false,
-    "json": "{\"format\":\"qinbridge.score\",\"version\":2.0,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}"
+    "valid": true,
+    "json": "{\"format\":\"qinbridge.score\",\"version\":2.0,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}",
+    "effective": {
+      "bpm": 80,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4,
+      "timing": "SpaceGrid",
+      "arpeggioMilliseconds": 18,
+      "minimumTriggerIntervalMilliseconds": 150,
+      "gate": 0.72,
+      "ignoreMeasureNumbers": false
+    }
   },
   {
     "name": "boolean_version",
-    "valid": false,
-    "json": "{\"format\":\"qinbridge.score\",\"version\":true,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}"
+    "valid": true,
+    "json": "{\"format\":\"qinbridge.score\",\"version\":true,\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}",
+    "effective": {
+      "bpm": 80,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4,
+      "timing": "SpaceGrid",
+      "arpeggioMilliseconds": 18,
+      "minimumTriggerIntervalMilliseconds": 150,
+      "gate": 0.72,
+      "ignoreMeasureNumbers": false
+    }
   },
   {
     "name": "string_version",
-    "valid": false,
-    "json": "{\"format\":\"qinbridge.score\",\"version\":\"2\",\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}"
+    "valid": true,
+    "json": "{\"format\":\"qinbridge.score\",\"version\":\"2\",\"title\":\"Control conformance\",\"sourceUrl\":\"\",\"scoreText\":\"ASD\",\"settings\":{\"slotMilliseconds\":125,\"arpeggioMilliseconds\":18,\"gate\":0.72,\"rhythm\":{\"bpm\":120,\"beatsPerBar\":4,\"beatUnit\":4,\"unitsPerBeat\":4},\"score\":{\"notation\":\"Keyboard\",\"timing\":\"SpaceGrid\",\"ignoreMeasureNumbers\":false},\"minimumTriggerIntervalMilliseconds\":150},\"playbackControl\":{\"bpm\":80}}",
+    "effective": {
+      "bpm": 80,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4,
+      "timing": "SpaceGrid",
+      "arpeggioMilliseconds": 18,
+      "minimumTriggerIntervalMilliseconds": 150,
+      "gate": 0.72,
+      "ignoreMeasureNumbers": false
+    }
   },
   {
     "name": "unknown_top_level",

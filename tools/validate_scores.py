@@ -336,18 +336,19 @@ def validate_midi(midi):
 
 def validate_score(raw):
     score = strict_json(raw, SCORE_BYTES)
-    shape(score, ("format", "version", "title", "sourceUrl", "scoreText", "settings", "playbackControl", "midi"),
-          ("format", "version", "title", "scoreText", "settings"))
-    require(score["format"] == "qinbridge.score" and type(score["version"]) is int and score["version"] in (1, 2, 3), "Unsupported score format/version")
-    if score["version"] != 2:
-        require("playbackControl" not in score, "Only version 2 can contain playbackControl")
-    else:
-        require(type(score.get("playbackControl")) is dict and bool(score["playbackControl"]), "Version 2 requires nonempty playbackControl")
-    require((score["version"] == 3) == ("midi" in score), "Only version 3 requires MIDI data")
+    shape(score, ("format", "releases", "version", "title", "sourceUrl", "scoreText", "settings", "playbackControl", "midi"),
+          ("format", "title", "scoreText", "settings"))
+    require(score["format"] == "qinbridge.score", "Unsupported score format")
+    has_midi = "midi" in score
+    release = "midi" if has_midi else "text"
+    require(score.get("releases", release) == release, "releases must match the score content")
+    if "playbackControl" in score:
+        require(not has_midi, "MIDI scores cannot contain playbackControl")
+        require(type(score["playbackControl"]) is dict and bool(score["playbackControl"]), "playbackControl must be a nonempty object")
     text_field(score["title"], 256)
     source_url(score.get("sourceUrl", ""))
-    effective, notation = resolve_playback_settings(score["settings"], score.get("playbackControl"), allow_midi=score["version"] == 3)
-    if score["version"] == 3:
+    effective, notation = resolve_playback_settings(score["settings"], score.get("playbackControl"), allow_midi=has_midi)
+    if has_midi:
         require(notation == "Midi" and effective["timing"] == "SlashBeats", "MIDI requires Midi/SlashBeats reading options")
         require(type(score["scoreText"]) is str and len(score["scoreText"]) <= 1_000_000, "Invalid MIDI scoreText")
         validate_midi(score["midi"])

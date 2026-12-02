@@ -42,14 +42,18 @@ jobs:
           AWS_DEFAULT_REGION: us-east-1
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          AWS_RETRY_MODE: standard
+          AWS_MAX_ATTEMPTS: 5
         run: |
           hash=$(cat latest.sha256)
-          storage=s3://qinbridge-scores-cn/models/genshin-keys
           public=https://qinbridge-scores-cn.cn-nb1.rains3.com/models/genshin-keys
           aws configure set default.s3.addressing_style path
-          upload() { aws --endpoint-url https://cn-nb1.rains3.com s3 cp --only-show-errors "$@"; }
-          upload "$hash.onnx" "$storage/$hash.onnx" --content-type application/octet-stream --cache-control 'public,max-age=31536000,immutable'
+          upload() {
+            aws --endpoint-url https://cn-nb1.rains3.com s3api put-object --bucket qinbridge-scores-cn \
+              --key "models/genshin-keys/$1" --body "$1" --content-type "$2" --cache-control "$3" >/dev/null
+          }
+          upload "$hash.onnx" application/octet-stream 'public,max-age=31536000,immutable'
           curl -fsSL --retry 3 "$public/$hash.onnx" -o "$RUNNER_TEMP/model.onnx"
           echo "$hash  $RUNNER_TEMP/model.onnx" | sha256sum --check
-          upload latest.sha256 "$storage/latest.sha256" --content-type text/plain --cache-control no-cache
+          upload latest.sha256 text/plain no-cache
           curl -fsSL --retry 3 "$public/latest.sha256?commit=$GITHUB_SHA" | cmp latest.sha256 -

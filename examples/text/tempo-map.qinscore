@@ -1,6 +1,6 @@
 {
   "format": "qinbridge.score",
-  "version": 2,
+  "releases": "text",
   "title": "小节变速示例",
   "sourceUrl": "",
   "scoreText": "A/S/D/F/\nG/H/J/Q/\nQ/J/H/G/\nF/D/S/A/",

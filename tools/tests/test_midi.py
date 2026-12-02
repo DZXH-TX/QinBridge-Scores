@@ -13,7 +13,7 @@ import build_catalog
 
 def sample():
     return {
-        "format": "qinbridge.score", "version": 3, "title": "MIDI protocol test", "sourceUrl": "", "scoreText": "",
+        "format": "qinbridge.score", "releases": "midi", "title": "MIDI protocol test", "sourceUrl": "", "scoreText": "",
         "settings": {"score": {"notation": "Midi", "timing": "SlashBeats"}},
         "midi": {
             "ticksPerQuarterNote": 480, "durationTicks": 1920,
@@ -30,13 +30,17 @@ def encode(value):
     return json.dumps(value).encode()
 
 
-class MidiV3Tests(unittest.TestCase):
+class MidiTests(unittest.TestCase):
     def test_original_notes_rests_and_tempo_are_preserved(self):
         value = sample()
         self.assertEqual(value, validate_score(encode(value)))
 
-    def test_versions_and_control_cannot_be_mixed(self):
-        for change in ({"version": 1}, {"version": 2, "playbackControl": {"bpm": 80}},
+    def test_release_and_control_must_match_midi_content(self):
+        legacy = sample()
+        del legacy["releases"]
+        legacy["version"] = 3
+        self.assertEqual(legacy, validate_score(encode(legacy)))
+        for change in ({"releases": "text"}, {"releases": None},
                        {"playbackControl": None}, {"playbackControl": {"bpm": 80}}, {"midi": None}):
             value = sample()
             value.update(change)
@@ -101,7 +105,7 @@ class MidiV3Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_score(encode(value))
         value = sample()
-        value.update(version=1, scoreText="A")
+        value.update(releases="text", scoreText="A")
         del value["midi"]
         with self.assertRaises(ValueError):
             validate_score(encode(value))

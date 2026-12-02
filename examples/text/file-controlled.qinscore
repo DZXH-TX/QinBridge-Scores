@@ -1,9 +1,9 @@
 {
   "format": "qinbridge.score",
-  "version": 1,
-  "title": "Getting Started · Keyboard",
+  "releases": "text",
+  "title": "Getting Started · File-Controlled",
   "sourceUrl": "",
-  "scoreText": "A /S /D /F /\nG /H /J /Q /\n[ASD] /(AQ) /0 /A /",
+  "scoreText": "1 2 3 4 /5 6 7 +1 /+2 +3 +4 /5 /",
   "settings": {
     "slotMilliseconds": 125,
     "arpeggioMilliseconds": 18,
@@ -15,10 +15,17 @@
       "unitsPerBeat": 4
     },
     "score": {
-      "notation": "Keyboard",
+      "notation": "Numbers",
       "timing": "SlashBeats",
       "ignoreMeasureNumbers": false
     },
     "minimumTriggerIntervalMilliseconds": 150
+  },
+  "playbackControl": {
+    "bpm": 90,
+    "timing": "SlashBeats",
+    "gate": 0.6,
+    "arpeggioMilliseconds": 12,
+    "minimumTriggerIntervalMilliseconds": 120
   }
 }

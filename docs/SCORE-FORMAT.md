@@ -1,17 +1,17 @@
 # 乐谱格式与示例
 
-[返回首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · [下载数字谱示例](../examples/numbers.qinscore) · [下载键盘谱示例](../examples/keyboard.qinscore) · [下载文件控制示例](../examples/file-controlled.qinscore)
+[返回首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · [下载数字谱示例](../examples/text/numbers.qinscore) · [下载键盘谱示例](../examples/text/keyboard.qinscore) · [下载文件控制示例](../examples/text/file-controlled.qinscore)
 
-`.qinscore` 是保存一首乐谱的 UTF-8 JSON 文件。可以用文本编辑器查看，也可以直接从琴桥导出。它保存曲目与演奏参数；`version: 2` 的文件还必须携带“文件控制播放参数”（`playbackControl`）。这些都是声明式数据，不包含也不执行 Lua、JavaScript 等脚本。
+`.qinscore` 是保存一首乐谱的 UTF-8 JSON 文件。可以用文本编辑器查看，也可以直接从琴桥导出。文字谱可包含文件控制参数（`playbackControl`），MIDI 曲谱包含音符与节奏数据（`midi`）。这些都是声明式数据，不包含也不执行 Lua、JavaScript 等脚本。
 
 ## 一份完整的数字谱
 
-下面的示例与 [`examples/numbers.qinscore`](../examples/numbers.qinscore) 一致。保存为 `.qinscore` 后，可以在琴桥的「曲谱文件」页面导入。
+下面的示例与 [`examples/text/numbers.qinscore`](../examples/text/numbers.qinscore) 一致。保存为 `.qinscore` 后，可以在琴桥的「曲谱文件」页面导入。
 
 ```json
 {
   "format": "qinbridge.score",
-  "version": 1,
+  "releases": "text",
   "title": "入门练习 · 数字谱",
   "sourceUrl": "",
   "scoreText": "1 /2 /3 /4 /\n5 /6 /7 /+1 /\n[123] /(1+1) /0 /1 /",
@@ -35,26 +35,30 @@
 }
 ```
 
-JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加引号，布尔值使用 `true` / `false`。不支持注释、尾随逗号、重复键或未定义字段；`playbackControl` 仅用于 v2；`midi` 仅用于 v3。各版本禁止混用这些字段，包括显式 `null`；其余未定义字段仍然一律拒绝。
+JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加引号，布尔值使用 `true` / `false`。注释、尾随逗号、重复键、未定义字段及值为 `null` 的 `releases`、`playbackControl` 和 `midi` 均无效。
 
 ## 顶层字段
 
 | 字段 | 必填 | 含义 |
 | --- | --- | --- |
 | `format` | 是 | 固定为 `"qinbridge.score"` |
-| `version` | 是 | 普通文字谱为整数 `1`；带 `playbackControl` 的文字谱为整数 `2`；携带 MIDI 数据为整数 `3` |
+| `releases` | 新导出使用 | `"text"` 表示文字谱，`"midi"` 表示 MIDI 曲谱。省略时根据 `midi` 字段识别类型 |
 | `title` | 是 | 非空曲名，最多 256 个字符；语言与投稿目录对应 |
 | `sourceUrl` | 否 | 来源 HTTP(S) 地址，或空字符串；最多 2048 个字符 |
-| `scoreText` | 是 | v1/v2 为非空谱面文本；v3 导出为空字符串，音符读取自 `midi` |
+| `scoreText` | 是 | 文字谱使用非空谱面文本。MIDI 曲谱导出为空字符串，音符读取自 `midi` |
 | `settings` | 是 | 演奏设置对象，推荐完整保留软件导出的值；也是可编辑设置的初始值与未接管字段的基线，必须自身有效 |
-| `playbackControl` | 仅 v2 | 文件控制播放参数对象；v2 必须出现且至少一个字段，v1 不得出现。见[文件控制播放参数](#playback-control) |
-| `midi` | 仅 v3 | 原始 MIDI 音符、速度、拍号及音轨数据；必填，不能与 `playbackControl` 并用 |
+| `playbackControl` | 文字谱可选 | 文件控制播放参数对象，出现时至少包含一个字段。见[文件控制播放参数](#playback-control) |
+| `midi` | MIDI 曲谱必填 | 原始 MIDI 音符、速度、拍号及音轨数据；必填，不能与 `playbackControl` 并用 |
+
+旧 v1、v2、v3 曲谱可直接导入。新版客户端忽略旧 `version` 字段的值，根据 `midi` 和 `playbackControl` 处理内容。已上线曲目在迁移期间保留旧客户端可读的文件。
 
 标题、来源等元数据不接受控制字符。作者、适用游戏和分发授权情况写在 **PR 说明** 或可选的[随谱来源说明](#source-notes)中，不要自行加入 `.qinscore` 字段。来源网址仅作为资料保存，仓库校验时不会访问它。
 
-## MIDI v3（琴桥 0.12.0 起）
+<a id="midi"></a>
 
-[完整 MIDI 示例](../examples/midi.qinscore)是用于说明协议的单音测试数据，不是正式曲库作品。MIDI 导出保留原始 tick、音高和时长，不转换为有损文字谱。`settings.score` 必须使用 `notation: "Midi"`、`timing: "SlashBeats"`；通用 `settings` 仍须满足既有范围，实际速度和拍号读取自 `midi`。
+## MIDI 曲谱
+
+[完整 MIDI 示例](../examples/midi/midi.qinscore)是用于说明协议的单音测试数据，不是正式曲库作品。MIDI 导出保留原始 tick、音高和时长，不转换为有损文字谱。`settings.score` 必须使用 `notation: "Midi"`、`timing: "SlashBeats"`；通用 `settings` 仍须满足既有范围，实际速度和拍号读取自 `midi`。
 
 | `midi` 字段 | 校验规则 |
 | --- | --- |
@@ -67,7 +71,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 | `transposeSemitones` | 可选，整数 −24–24，缺省 0 |
 | `ignoredExpressionEvents`、`unpairedNoteEvents` | 可选，非负 32 位整数，缺省 0 |
 
-至少有一个所选音轨包含非打击乐音符（`channel != 9`）。所有层级严格拒绝未知字段、重复 JSON 键、错误数值类型及非有限值。JSON 文件仍限制为 4 MiB；最多 100000 个音符不代表全部能装进此大小限制。`catalog.json` 继续使用版本 1；v1/v2 的解析和安全规则保持原样。校验器只读取数据，不调用 MIDI 播放器或执行文件内容。
+至少有一个所选音轨包含非打击乐音符（`channel != 9`）。所有层级严格拒绝未知字段、重复 JSON 键、错误数值类型及非有限值。JSON 文件仍限制为 4 MiB；最多 100000 个音符不代表全部能装进此大小限制。`catalog.json` 继续使用原有目录协议。校验器只读取数据，不调用 MIDI 播放器或执行文件内容。
 
 ## 数字谱与键盘谱
 
@@ -119,9 +123,9 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 <a id="playback-control"></a>
 
-## 文件控制播放参数（可选，v2）
+## 文件控制播放参数（可选）
 
-`playbackControl` 是 `version: 2` 独有的顶层对象，让乐谱文件接管部分播放参数。它是声明式数据，不是 Lua / JavaScript 等可执行脚本；播放、预览和摘要都按同一优先级取值：
+`playbackControl` 是文字谱的可选顶层对象，让乐谱文件接管部分播放参数。它是声明式数据，不是 Lua / JavaScript 等可执行脚本；播放、预览和摘要都按同一优先级取值：
 
 > 文件中的 `playbackControl` 覆盖值 > 当前可编辑设置（初值为 `settings`）
 
@@ -129,10 +133,8 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 ### 版本规则
 
-- `version: 1` 的普通文件仍然可以读取；v1 中出现 `playbackControl`（包括 `null`）一律无效。
-- 带 `playbackControl` 的文件必须是 `version: 2`；v2 缺失 `playbackControl`、值为 `null` 或空对象 `{}` 都无效。
-- 无文件控制的导出保持 `version: 1`；含文件控制的导出为 `version: 2`。新版客户端在导入、曲库保存和导出时完整保留控制内容；旧版客户端会因版本 2 明确拒绝该文件，不能偷偷降级为 v1 或移除控制字段。
-- 固定参数控制需要琴桥 0.10.0 起；小节变速 `tempoMap` 需要 0.11.0 起。两种都使用 `version: 2`。旧版客户端会明确拒绝不认识的字段，不能为兼容旧版而删掉变速表。当前为本地测试包，不代表已发布到商店。
+- 普通文字谱省略 `playbackControl`。使用控制时需至少填写一个字段。
+- 新版客户端按实际内容读取旧谱，忽略旧 `version` 值，并在导入、保存和导出时保留播放控制。
 
 ### 字段
 
@@ -155,10 +157,10 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 `settings` 本身必须始终有效，作为未接管字段和可编辑设置的基线。若接管了 `bpm`，使用控制值；有 `tempoMap` 时，初始 BPM 取首点。两者都没有时使用有效基线的 BPM：`rhythm` 为对象时，省略的 `bpm` 默认为 120；整个 `rhythm` 省略或为 `null` 时，按 `60000 / slotMilliseconds / 4` 推导 BPM，每拍分格默认为 4。每个控制字段逐项覆盖，合并后的每格时长 `60000 / bpm / unitsPerBeat` 仍必须落在 **20–2000 毫秒**之间；变速表每个端点同样检查。例如 `bpm: 90`、`unitsPerBeat: 4` 对应每格约 166.67 毫秒。
 
-完整示例见 [`examples/file-controlled.qinscore`](../examples/file-controlled.qinscore)（自编短音阶，只接管部分字段）：
+完整示例见 [`examples/text/file-controlled.qinscore`](../examples/text/file-controlled.qinscore)（自编短音阶，只接管部分字段）：
 
 ```json
-"version": 2,
+"releases": "text",
 "playbackControl": {
   "bpm": 90,
   "timing": "SlashBeats",
@@ -168,11 +170,11 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 }
 ```
 
-未携带 `playbackControl` 的普通文件保持 `version: 1`，行为不变。`catalog.json` 仍为 `version: 1`，目录条目只包含 `id`、`title`、`file`、`language`，不携带 `playbackControl`；客户端从乐谱文件本身读取控制内容。
+文字谱统一使用 `"releases": "text"`。`catalog.json` 仍为 `version: 1`，目录条目只包含 `id`、`title`、`file`、`language`，不携带 `playbackControl`；客户端从乐谱文件本身读取控制内容。
 
-### 按小节变速 tempoMap（仍为 v2）
+### 按小节变速 tempoMap
 
-完整四小节示例见 [`examples/tempo-map.qinscore`](../examples/tempo-map.qinscore)。变速表位于 `playbackControl.tempoMap`，每个点只允许 `atBar`、`bpm`、`curveToNext`：
+完整四小节示例见 [`examples/text/tempo-map.qinscore`](../examples/text/tempo-map.qinscore)。变速表位于 `playbackControl.tempoMap`，每个点只允许 `atBar`、`bpm`、`curveToNext`：
 
 ```json
 "tempoMap": [
@@ -192,7 +194,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 客户端对 `60000 / BPM(拍位)` 做积分得到毫秒时间，不以端点平均 BPM 近似。起音、休止、按键时长、预览和小节进度使用同一换算，暂停续播不会从曲首重启变速。触发下限、琶音间隔、鼠标提前量依然是实际毫秒，不随 BPM 缩放。播放期间修改文件不会改动已编译时间轴。
 
-格式仍是 v2 的声明式脚本控制，无 Lua/JS、循环或外部执行。0.10.0 会因未知字段拒绝此扩展；应使用 0.11.0 起的客户端，并先更新仓库校验器再提交正式变速谱。
+客户端根据变速表计算实际播放时间。请在提交前用支持该格式的客户端试听。
 
 <a id="limits"></a>
 
@@ -210,7 +212,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 不接受符号链接、可执行文件、脚本字段或谱面中的程序代码。正式乐谱直接放入 `scores/zh-CN/` 或 `scores/en-US/`，不能再建立子目录。
 
-`playbackControl` 是声明式数据，不是脚本字段；界面上的“由脚本控制”只是文案，机器人只校验数据，不执行乐谱内容。仓库先由维护者合并校验器/基础设施对 v2 的支持，之后才接收 v2 正式曲谱 PR；这类基础设施变更不会被自动批准或合并。`catalog.json` 仍为 `version: 1`，目录格式无需改变。
+`playbackControl` 是声明式数据，不是脚本字段；界面上的“由脚本控制”只是文案，机器人只校验数据，不执行乐谱内容。校验器和工作流的变更由维护者审核。`catalog.json` 仍为 `version: 1`，目录格式无需改变。
 
 ## 目录条目示例
 
@@ -235,7 +237,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 ```json
 {
-  "sourceUrl": "https://github.com/DZXH-TX/QinBridge-Scores/blob/main/examples/numbers.qinscore",
+  "sourceUrl": "https://github.com/DZXH-TX/QinBridge-Scores/blob/main/examples/text/numbers.qinscore",
   "sourceTitle": "入门练习 · 数字谱",
   "author": "DZXH CR Tech（GitHub：DZXH-TX）",
   "credit": "本项目的入门音阶示例",
@@ -243,7 +245,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 }
 ```
 
-对应可下载示例见 [`numbers.qinscore.source.json`](../examples/numbers.qinscore.source.json)。
+对应可下载示例见 [`numbers.qinscore.source.json`](../examples/text/numbers.qinscore.source.json)。
 
 | 可选字段 | 内容 | 最多字符数 |
 | --- | --- | --- |

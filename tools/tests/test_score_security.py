@@ -72,7 +72,7 @@ class JsonAndScoreTests(unittest.TestCase):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 validate_score(encode(sample))
         sample = score()
-        sample["version"] = True
+        sample["releases"] = True
         with self.assertRaises(ValueError):
             validate_score(encode(sample))
 

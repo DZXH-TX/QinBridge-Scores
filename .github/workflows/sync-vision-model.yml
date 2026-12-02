@@ -1,0 +1,55 @@
+name: Publish vision model to mainland mirror
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'models/genshin-keys/**'
+      - '.github/workflows/sync-vision-model.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genshin-keys-model-mirror
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'DZXH-TX/QinBridge-Scores' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: models/genshin-keys
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the selected model
+        run: |
+          hash=$(cat latest.sha256)
+          [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+          size=$(stat -c %s "$hash.onnx")
+          (( size > 0 && size <= 67108864 ))
+          echo "$hash  $hash.onnx" | sha256sum --check
+      - name: Upload and verify model before publishing the update
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.RAINYUN_MIRROR_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.RAINYUN_MIRROR_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          hash=$(cat latest.sha256)
+          storage=s3://qinbridge-scores-cn/models/genshin-keys
+          public=https://qinbridge-scores-cn.cn-nb1.rains3.com/models/genshin-keys
+          aws configure set default.s3.addressing_style path
+          upload() { aws --endpoint-url https://cn-nb1.rains3.com s3 cp --only-show-errors "$@"; }
+          upload "$hash.onnx" "$storage/$hash.onnx" --content-type application/octet-stream --cache-control 'public,max-age=31536000,immutable'
+          curl -fsSL --retry 3 "$public/$hash.onnx" -o "$RUNNER_TEMP/model.onnx"
+          echo "$hash  $RUNNER_TEMP/model.onnx" | sha256sum --check
+          upload latest.sha256 "$storage/latest.sha256" --content-type text/plain --cache-control no-cache
+          curl -fsSL --retry 3 "$public/latest.sha256?commit=$GITHUB_SHA" | cmp latest.sha256 -

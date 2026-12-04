@@ -235,6 +235,12 @@
       "title": "鸳鸯戏 · 通用",
       "file": "scores/zh-CN/鸳鸯戏 · 通用.qinscore",
       "language": "zh-CN"
+    },
+    {
+      "id": "scores/zh-CN/黒うさP; 初音ミク - 千本桜_(Instrumental)_model_bs_roformer_ep_317_sdr_12.qinscore",
+      "title": "黒うさP; 初音ミク - 千本桜",
+      "file": "scores/zh-CN/黒うさP; 初音ミク - 千本桜_(Instrumental)_model_bs_roformer_ep_317_sdr_12.qinscore",
+      "language": "zh-CN"
     }
   ]
 }

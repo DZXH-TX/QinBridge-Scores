@@ -2,6 +2,7 @@
   "format": "qinbridge.score",
   "releases": "text",
   "game": ["genshin"],
+  "language": "zh-CN",
   "title": "Getting Started · File-Controlled",
   "sourceUrl": "",
   "scoreText": "1 2 3 4 /5 6 7 +1 /+2 +3 +4 /5 /",

@@ -14,7 +14,7 @@
 
 - 每个文件保存一首乐谱，使用 UTF-8 JSON。
 - 有来源网页时，将 HTTP(S) 链接填入 `sourceUrl`；没有链接时保留空字符串。
-- 每份新增或修订的乐谱都要填写 `releases` 和 `game`。单游戏示例为 `"game": "yuanshen"`，多游戏示例为 `"game": ["genshin", "sky"]`。参见[游戏标识和别名](docs/SCORE-FORMAT.md#适用游戏)。
+- 每份新增或修订的乐谱都要填写 `releases`、`language` 和 `game`。单游戏示例为 `"game": "yuanshen"`，多游戏示例为 `"game": ["genshin", "sky"]`。参见[游戏标识和别名](docs/SCORE-FORMAT.md#适用游戏)。
 - 在 PR 说明中写明作者、来源、适用乐器和分发授权。也可添加独立的来源说明文件。
 - 一种语言的版本即可提交，不要求同时提供中英文。
 
@@ -47,23 +47,25 @@ git switch -c scores/add-my-song
 
 已有 Fork 时，先与本仓库的 `main` 同步，再创建本次提交的分支。
 
-## 3. 放入对应语言目录
+## 3. 按游戏放置曲谱
 
 ```text
 scores/
-├── zh-CN/
-│   ├── 我的乐谱.qinscore
-│   └── 我的乐谱.qinscore.source.json    # 可选：来源与署名
-└── en-US/
-    └── My Song.qinscore
+├── General/
+│   ├── 多游戏曲谱.qinscore
+│   └── 多游戏曲谱.qinscore.source.json
+├── genshin/
+│   └── 原神独奏.qinscore
+└── petit-planet/
+    └── 笛子曲谱.qinscore
 ```
 
-| 内容 | 放置位置 |
+| 曲谱适用范围 | 存放位置 |
 | --- | --- |
-| 中文标题版本 | `scores/zh-CN/` |
-| 英文标题版本 | `scores/en-US/` |
+| 仅一款游戏 | `scores/<游戏标识>/`，例如 `scores/petit-planet/` |
+| 两款或更多游戏 | `scores/General/` |
 
-文件名应便于识别，文件内的 `title` 使用对应语言。请直接放在语言目录下，不再建立子目录；文件名不要使用 `\ : * ? " < > |`，也不要以 `.` 开头。
+按[标识表](docs/SCORE-FORMAT.md#适用游戏)选择目录。别名会合并为一个游戏。语言写在曲谱顶层，中文用 `"language": "zh-CN"`，英文用 `"language": "en-US"`。同目录的不同语言版本须用不同文件名。文件名不能以点开头，也不能包含 `\ : * ? " < > |`。曲谱直接放在对应目录下。
 
 修订已有曲目时，直接编辑原文件。若要更换文件名，应移除旧文件，并在下一步重新生成目录。
 
@@ -87,7 +89,7 @@ python -I tools/validate_scores.py --workers 4
 
 `build_catalog.py` 会检查工作区的乐谱并生成 `catalog.json`，目录中的 ID、标题、路径、语言和游戏标识由脚本填写，不需要手工编辑。
 
-提交前请同步最新的 `main`。旧谱投稿时补齐游戏标识和曲谱类型。
+提交前请同步最新的 `main`。旧谱投稿时补齐游戏标识、语言和曲谱类型。
 
 **最后一条命令验证的是刚刚创建的 Git 提交。** 所以要先 `git commit`，再运行它；只修改文件而未提交时，它仍会读取旧版本。
 
@@ -132,7 +134,7 @@ PR 标题可以写“新增《曲名》中文乐谱”或“修正《曲名》�
 
 自动流程最多使用 4 个进程并行解析曲谱。只有同时满足以下条件时，PR 才会自动批准、合并：
 
-- 变更仅涉及 `catalog.json`、两个语言目录中的 `.qinscore` 及对应的 `.qinscore.source.json`，合计不超过 200 个文件。
+- 变更仅涉及 `catalog.json`、游戏目录和 `General` 中的 `.qinscore` 及对应的 `.qinscore.source.json`，合计不超过 200 个文件。
 - 完整目录与全部曲谱一致，JSON、游戏、类型、`playbackControl`、谱面和参数校验通过；来源说明通过数据格式、路径关联及资源限制检查。
 - `playbackControl` 仅适用于文字谱。使用控制字段时，合并后的每格时长须为 20–2000 毫秒。
 - PR 不是草稿，分支已更新至最新 `main`。
@@ -147,6 +149,8 @@ PR 有新提交后会重新检查，旧批准失效。主分支更新后，请�
 | 提示 / 现象 | 处理方式 |
 | --- | --- |
 | `New or updated scores require releases and game` | 补齐曲谱类型和适用游戏 |
+| `Invalid or missing score language` | 在曲谱中填写 `language` |
+| `Score directory does not match game` | 单游戏选择对应标识目录，多游戏选择 `General` |
 | `Unknown game` | 按[标识表](docs/SCORE-FORMAT.md#适用游戏)检查每个游戏名称 |
 | `Unknown JSON fields` | 删除未定义字段；署名等信息写在 PR 或 `.qinscore.source.json` 中。曲谱字段以格式说明为准 |
 | `releases must match the score content` | 文字谱使用 `text`，包含 `midi` 音符数据的曲谱使用 `midi` |

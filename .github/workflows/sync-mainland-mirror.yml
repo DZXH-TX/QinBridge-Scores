@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scores/zh-CN/*.qinscore'
+      - 'scores/*/*.qinscore'
       - 'tools/build_mainland_mirror.py'
       - 'tools/validate_scores.py'
       - 'tools/tests/test_mainland_mirror.py'
@@ -35,12 +35,15 @@ jobs:
         with:
           repository: DZXH-TX/QinBridge-Scores
           ref: main
+          fetch-depth: 0
           persist-credentials: false
       - name: Test and prepare the Chinese-only payload
+        if: hashFiles('scores/zh-CN/*.qinscore') == ''
         run: |
           python3 -I -m unittest discover -s tools/tests -v
           python3 -I tools/build_mainland_mirror.py --output "$RUNNER_TEMP/qinbridge-mirror"
       - name: Upload Chinese scores, then publish their catalog
+        if: hashFiles('scores/zh-CN/*.qinscore') == ''
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.RAINYUN_MIRROR_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.RAINYUN_MIRROR_SECRET_ACCESS_KEY }}
@@ -50,9 +53,19 @@ jobs:
         run: |
           test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" || { echo '::error::Configure the two RAINYUN_MIRROR secrets before running the mirror.'; exit 1; }
           aws configure set default.s3.addressing_style path
-          aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/qinbridge-mirror/scores/zh-CN/" s3://qinbridge-scores-cn/scores/zh-CN/ --recursive --exclude '*' --include '*.qinscore' --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
+          aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/qinbridge-mirror/scores/" s3://qinbridge-scores-cn/scores/ --recursive --exclude '*' --include '*.qinscore' --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
           aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/qinbridge-mirror/catalog.json" s3://qinbridge-scores-cn/catalog.json --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
       - name: Verify public downloads
+        if: hashFiles('scores/zh-CN/*.qinscore') == ''
         run: |
           python3 -I tools/build_mainland_mirror.py --output "$RUNNER_TEMP/qinbridge-mirror" --verify-url https://qinbridge-scores-cn.cn-nb1.rains3.com/
           printf 'Chinese scores and catalog verified through public HTTPS.\n\nSource commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retire verified old paths after the new catalog goes live
+        if: hashFiles('scores/zh-CN/*.qinscore') == ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.RAINYUN_MIRROR_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.RAINYUN_MIRROR_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+        run: python3 -I tools/retire_legacy_mirror.py "$RUNNER_TEMP/qinbridge-mirror/catalog.json"

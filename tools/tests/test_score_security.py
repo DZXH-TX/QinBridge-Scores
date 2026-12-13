@@ -32,16 +32,30 @@ class JsonAndScoreTests(unittest.TestCase):
 
     def test_game_names_and_new_submission_fields(self):
         from validate_scores import catalog_entry
-        sample = dict(score(), releases="text")
+        sample = dict(score(), releases="text", language="zh-CN")
         for name in ("原神", "yuanshen", "Genshin Impact", " Genshin lmpact ", ["GENSHIN", "YuanShen"]):
             valid = validate_score(encode(dict(sample, game=name)), submission=True)
-            self.assertEqual(["genshin"], catalog_entry("scores/zh-CN/test.qinscore", valid)["game"])
+            self.assertEqual(["genshin"], catalog_entry("scores/genshin/test.qinscore", valid)["game"])
         for game in ("", None, 1, True, [], {}, "General", "通用", "genshin\n", ["sky", None], ["sky"] * 7):
             with self.subTest(game=game), self.assertRaises(ValueError):
                 validate_score(encode(dict(sample, game=game)))
         for value in (sample, dict(score(), game="genshin")):
             with self.assertRaisesRegex(ValueError, "releases and game"):
                 validate_score(encode(value), submission=True)
+
+    def test_directory_depends_on_distinct_games_and_language_is_explicit(self):
+        from validate_scores import catalog_entry
+        item = dict(score(), releases="text", language="en-US", game=["原神", "yuanshen"])
+        self.assertEqual("en-US", catalog_entry("scores/genshin/x.qinscore", item)["language"])
+        for folder in ("zh-CN", "en-US", "General", "petit-planet", "general", "genshin/zh-CN"):
+            with self.subTest(folder=folder), self.assertRaises(ValueError):
+                catalog_entry(f"scores/{folder}/x.qinscore", item)
+        for language in (None, True, "", "zh", ["en-US"]):
+            with self.subTest(language=language), self.assertRaises(ValueError):
+                validate_score(encode(dict(item, language=language)), submission=True)
+        del item["language"]
+        with self.assertRaises(ValueError):
+            validate_score(encode(item), submission=True)
 
     def test_unknown_executable_fields_are_rejected_at_every_level(self):
         for location in ((), ("settings",), ("settings", "score")):
@@ -105,12 +119,12 @@ class RepositoryTests(unittest.TestCase):
         self.git("init", "-q")
         self.git("config", "user.name", "Score tests")
         self.git("config", "user.email", "score-tests@example.invalid")
-        self.path = "scores/zh-CN/song.qinscore"
+        self.path = "scores/General/song.qinscore"
         file = self.root / self.path
         file.parent.mkdir(parents=True)
-        file.write_bytes(encode(score()))
+        file.write_bytes(encode(dict(score(), releases="text", game=["genshin", "nte"], language="zh-CN")))
         self.catalog = {"format": "qinbridge.catalog", "version": 1, "scores": [
-            {"id": self.path, "title": score()["title"], "file": self.path, "language": "zh-CN"}]}
+            {"id": self.path, "title": score()["title"], "file": self.path, "language": "zh-CN", "game": ["genshin", "nte"]}]}
         (self.root / "catalog.json").write_bytes(encode(self.catalog))
         self.base = self.commit()
 
@@ -140,7 +154,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertFalse(result["data_only"])
 
     def test_changed_score_requires_games_and_exact_catalog(self):
-        sample = dict(score(), releases="text")
+        sample = dict(score(), releases="text", language="zh-CN")
         (self.root / self.path).write_bytes(encode(sample))
         with self.assertRaisesRegex(ValueError, "releases and game"):
             validate_repository(self.commit(), self.base, root=self.root, workers=1)
@@ -170,7 +184,7 @@ class RepositoryTests(unittest.TestCase):
                 validate_repository(head, self.base, root=self.root, workers=1)
 
     def test_non_score_file_in_score_directory_is_rejected(self):
-        (self.root / "scores/zh-CN/evil.py").write_text("payload", encoding="utf-8")
+        (self.root / "scores/General/evil.py").write_text("payload", encoding="utf-8")
         with self.assertRaises(ValueError):
             validate_repository(self.commit(), self.base, root=self.root, workers=1)
 
@@ -188,7 +202,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertTrue(validate_repository(self.commit(), self.base, root=self.root, workers=1)["data_only"])
 
     def test_orphan_source_note_is_rejected(self):
-        (self.root / "scores/zh-CN/missing.qinscore.source.json").write_bytes(b'{}')
+        (self.root / "scores/General/missing.qinscore.source.json").write_bytes(b'{}')
         with self.assertRaisesRegex(ValueError, "accompany"):
             validate_repository(self.commit(), self.base, root=self.root, workers=1)
 

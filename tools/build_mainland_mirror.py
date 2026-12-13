@@ -14,28 +14,31 @@ from validate_scores import ROOT, SCORE_BYTES, CATALOG_BYTES, MAX_SCORES, TOTAL_
 
 def build(source: Path, output: Path) -> int:
     require(not output.exists(), "Output directory must not exist; use a fresh staging directory")
-    directory = source / "scores" / "zh-CN"
+    directory = source / "scores"
     require(not directory.is_symlink() and not directory.parent.is_symlink(), "Symlinks are not allowed")
     entries, files = [], []
     total = 0
     # Sidecar provenance, English scores and repository code are intentionally outside this selection.
-    for path in sorted(directory.glob("*.qinscore")):
-        require(not path.is_symlink() and path.is_file(), "Scores must be regular files")
+    for path in sorted(directory.rglob("*.qinscore")):
+        require(not path.parent.is_symlink() and not path.is_symlink() and path.is_file(), "Scores must be regular files")
         relative = path.relative_to(source).as_posix()
-        require(score_path(relative) == "zh-CN", "Only Chinese scores may enter the mirror")
+        score_path(relative)
         with path.open("rb") as stream:
             raw = stream.read(SCORE_BYTES + 1)
         total += len(raw)
         require(total <= TOTAL_BYTES and len(entries) < MAX_SCORES, "Mirror exceeds resource limits")
-        score = validate_score(raw)
-        entries.append(catalog_entry(relative, score))
+        entry = catalog_entry(relative, validate_score(raw, submission=True))
+        if entry["language"] != "zh-CN":
+            continue
+        entries.append(entry)
         files.append((relative, raw))
     catalog = (json.dumps({"format": "qinbridge.catalog", "version": 1, "scores": entries},
                           ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     require(len(catalog) <= CATALOG_BYTES and total + len(catalog) <= TOTAL_BYTES, "Mirror exceeds byte limit")
     # Validate every score before writing any uploadable output.
-    (output / "scores" / "zh-CN").mkdir(parents=True)
+    (output / "scores").mkdir(parents=True)
     for relative, raw in files:
+        (output / relative).parent.mkdir(exist_ok=True)
         (output / relative).write_bytes(raw)
     (output / "catalog.json").write_bytes(catalog)
     return len(entries)
@@ -47,10 +50,11 @@ def verify(output: Path, base_url: str) -> int:
             and not uri.query and not uri.fragment, "Verification requires an HTTPS mirror root")
     catalog_raw = (output / "catalog.json").read_bytes()
     catalog = json.loads(catalog_raw)
+    for entry in catalog["scores"]:
+        score_path(entry["file"])
+        require(entry["language"] == "zh-CN", "Unexpected mirror language")
     paths = ["catalog.json", *(entry["file"] for entry in catalog["scores"])]
     for relative in paths:
-        if relative != "catalog.json":
-            require(score_path(relative) == "zh-CN", "Unexpected verification path")
         expected = (output / relative).read_bytes()
         url = base_url.rstrip("/") + "/" + quote(relative, safe="/")
         with urlopen(url, timeout=30) as response:

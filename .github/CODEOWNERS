@@ -2,7 +2,21 @@
 * @DZXH-TX
 # Validated score data can receive the automated review instead.
 /catalog.json
+/scores/General/*.qinscore
+/scores/General/*.qinscore.source.json
+/scores/genshin/*.qinscore
+/scores/genshin/*.qinscore.source.json
+/scores/naraka/*.qinscore
+/scores/naraka/*.qinscore.source.json
+/scores/sky/*.qinscore
+/scores/sky/*.qinscore.source.json
+/scores/delta-force/*.qinscore
+/scores/delta-force/*.qinscore.source.json
+/scores/nte/*.qinscore
+/scores/nte/*.qinscore.source.json
+/scores/petit-planet/*.qinscore
+/scores/petit-planet/*.qinscore.source.json
 /scores/zh-CN/*.qinscore
-/scores/en-US/*.qinscore
 /scores/zh-CN/*.qinscore.source.json
+/scores/en-US/*.qinscore
 /scores/en-US/*.qinscore.source.json

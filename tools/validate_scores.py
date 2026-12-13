@@ -108,10 +108,15 @@ def validate_source_note(raw):
     return note
 
 
-def score_path(path):
+LANGUAGES = ("zh-CN", "en-US")
+
+
+def score_path(path, *, legacy=False):
     text_field(path, 512)
     parts = path.split("/")
-    require(len(parts) == 3 and parts[0] == "scores" and parts[1] in ("zh-CN", "en-US"), "Invalid score directory")
+    require(len(parts) == 3 and parts[0] == "scores" and
+            (parts[1] == "General" or parts[1] in GAME_ALIASES or legacy and parts[1] in LANGUAGES),
+            "Invalid score directory")
     name = parts[2]
     require(name.endswith(".qinscore") and not name.startswith(".") and len(name) > 9
             and not any(c in path for c in '\\:*?"<>|'), "Invalid score filename")
@@ -357,20 +362,27 @@ def score_games(value):
     return [game for game in GAME_ALIASES if game in games]
 
 
-def catalog_entry(path, score):
-    entry = {"id": path, "title": score["title"], "file": path, "language": score_path(path)}
-    if "game" in score:
-        entry["game"] = score_games(score["game"])
-    return entry
+def catalog_entry(path, score, *, legacy=False):
+    folder = score_path(path, legacy=legacy)
+    games = score_games(score.get("game"))
+    if legacy and folder in LANGUAGES:
+        language = folder
+    else:
+        require(folder == (games[0] if len(games) == 1 else "General"), "Score directory does not match game")
+        language = score.get("language")
+        require(language in LANGUAGES, "Invalid or missing score language")
+    return {"id": path, "title": score["title"], "file": path, "language": language, "game": games}
 
 
 def validate_score(raw, *, submission=False):
     score = strict_json(raw, SCORE_BYTES)
-    shape(score, ("format", "releases", "version", "game", "title", "sourceUrl", "scoreText", "settings", "playbackControl", "midi"),
+    shape(score, ("format", "releases", "version", "game", "language", "title", "sourceUrl", "scoreText", "settings", "playbackControl", "midi"),
           ("format", "title", "scoreText", "settings"))
     require(score["format"] == "qinbridge.score", "Unsupported score format")
     if submission:
         require("releases" in score and "game" in score, "New or updated scores require releases and game")
+    if submission or "language" in score:
+        require(score.get("language") in LANGUAGES, "Invalid or missing score language")
     if "game" in score:
         score_games(score["game"])
     has_midi = "midi" in score
@@ -419,7 +431,8 @@ def _validate_blob(item):
         if path.endswith(SOURCE_SUFFIX):
             validate_source_note(raw)
             return path, None
-        return path, catalog_entry(path, validate_score(raw, submission=changed))
+        legacy = not changed and path.split("/")[1] in LANGUAGES
+        return path, catalog_entry(path, validate_score(raw, submission=not legacy), legacy=legacy)
     except (ValueError, UnicodeError) as error:
         raise ValueError(repr(path) + ": " + str(error)) from error
 
@@ -432,13 +445,13 @@ def validate_repository(ref, base=None, root=ROOT, workers=4):
     sources = [path for path in data_paths if path.endswith(SOURCE_SUFFIX)]
     scores = [path for path in data_paths if not path.endswith(SOURCE_SUFFIX)]
     require(len(scores) <= MAX_SCORES, "Too many scores")
+    before = tree(base, root) if base else entries
     for path in sources:
-        score_path(path.removesuffix(SOURCE_SUFFIX))
         require(path.removesuffix(SOURCE_SUFFIX) in scores, "Source note must accompany an existing score")
     total = 0
     for path in ["catalog.json", *data_paths]:
         if path != "catalog.json":
-            score_path(path.removesuffix(SOURCE_SUFFIX))
+            score_path(path.removesuffix(SOURCE_SUFFIX), legacy=before.get(path) == entries[path])
         mode, kind, _, size = entries[path]
         require(mode == "100644" and kind == "blob", "Score data must be regular non-executable files")
         maximum = CATALOG_BYTES if path == "catalog.json" else SOURCE_BYTES if path.endswith(SOURCE_SUFFIX) else SCORE_BYTES
@@ -449,7 +462,6 @@ def validate_repository(ref, base=None, root=ROOT, workers=4):
     shape(catalog, ("format", "version", "scores"), ("format", "version", "scores"))
     require(catalog["format"] == "qinbridge.catalog" and type(catalog["version"]) is int and catalog["version"] == 1, "Unsupported catalogue format/version")
     require(type(catalog["scores"]) is list and len(catalog["scores"]) <= MAX_SCORES, "Invalid catalogue entries")
-    before = tree(base, root) if base else entries
     jobs = [(str(root), path, entries[path][2], before.get(path) != entries[path]) for path in data_paths]
     if workers == 1:
         parsed = list(map(_validate_blob, jobs))
@@ -465,7 +477,7 @@ def validate_repository(ref, base=None, root=ROOT, workers=4):
         for path in changed:
             if path != "catalog.json" and data_only:
                 try:
-                    score_path(path.removesuffix(SOURCE_SUFFIX))
+                    score_path(path.removesuffix(SOURCE_SUFFIX), legacy=path not in entries)
                 except ValueError:
                     data_only = False
     return {"scores": len(scores), "source_notes": len(sources), "bytes": total, "data_only": data_only}

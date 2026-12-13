@@ -66,8 +66,9 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 | `delta-force` | 三角洲行动 | Delta Force |
 | `nte` | 异环 | Neverness to Everness |
 | `petit-planet` | 星布谷地 | Petit Planet |
+| `honor-of-kings-world` | 王者荣耀：世界 | 王者荣耀世界、Honor of Kings: World、Honor of Kings World |
 
-标识、中文名和其他写法均可。英文忽略大小写，首尾普通空格会去掉。数组可填 1 到 6 项。目录和客户端导出按上表顺序写入去重后的标识数组。
+标识、中文名和其他写法均可。英文忽略大小写，首尾普通空格会去掉。数组可填 1 到 7 项。目录和客户端导出按上表顺序写入去重后的标识数组。
 
 单游戏可写 `"game": "yuanshen"`。多游戏示例为 `"game": ["genshin", "naraka", "sky", "delta-force", "nte"]`。每个标识只代表一个游戏，后续新增游戏需要单独添加。
 

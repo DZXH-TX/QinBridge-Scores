@@ -6,235 +6,468 @@
       "id": "scores/en-US/Court of the Silver Moon · Lullaby of the New Moon.qinscore",
       "title": "Court of the Silver Moon · Lullaby of the New Moon",
       "file": "scores/en-US/Court of the Silver Moon · Lullaby of the New Moon.qinscore",
-      "language": "en-US"
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/en-US/Fleeting Light · General.qinscore",
-      "title": "Fleeting Light · General",
-      "file": "scores/en-US/Fleeting Light · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/Fleeting Light.qinscore",
+      "title": "Fleeting Light",
+      "file": "scores/en-US/Fleeting Light.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/en-US/Jingwei.qinscore",
       "title": "Jingwei",
       "file": "scores/en-US/Jingwei.qinscore",
-      "language": "en-US"
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/en-US/Let the Wind Tell You · General.qinscore",
-      "title": "Let the Wind Tell You · General",
-      "file": "scores/en-US/Let the Wind Tell You · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/Let the Wind Tell You.qinscore",
+      "title": "Let the Wind Tell You",
+      "file": "scores/en-US/Let the Wind Tell You.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/en-US/Lifeline · General.qinscore",
-      "title": "Lifeline · General",
-      "file": "scores/en-US/Lifeline · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/Lifeline.qinscore",
+      "title": "Lifeline",
+      "file": "scores/en-US/Lifeline.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/en-US/Mandarin Ducks' Play · General.qinscore",
-      "title": "Mandarin Ducks' Play · General",
-      "file": "scores/en-US/Mandarin Ducks' Play · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/Mandarin Ducks' Play.qinscore",
+      "title": "Mandarin Ducks' Play",
+      "file": "scores/en-US/Mandarin Ducks' Play.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/en-US/Ode to the Motherland · General.qinscore",
-      "title": "Ode to the Motherland · General",
-      "file": "scores/en-US/Ode to the Motherland · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/Ode to the Motherland.qinscore",
+      "title": "Ode to the Motherland",
+      "file": "scores/en-US/Ode to the Motherland.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/en-US/Odette Builds a Snowman · Wo.qinscore",
       "title": "Odette Builds a Snowman · Wo",
       "file": "scores/en-US/Odette Builds a Snowman · Wo.qinscore",
-      "language": "en-US"
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/en-US/Red High Heels · General.qinscore",
-      "title": "Red High Heels · General",
-      "file": "scores/en-US/Red High Heels · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/Red High Heels.qinscore",
+      "title": "Red High Heels",
+      "file": "scores/en-US/Red High Heels.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/en-US/Super Dimension Princess Kaguya · Descent of the Starry Sea.qinscore",
       "title": "Super Dimension Princess Kaguya · Descent of the Starry Sea",
       "file": "scores/en-US/Super Dimension Princess Kaguya · Descent of the Starry Sea.qinscore",
-      "language": "en-US"
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/en-US/The Crimson Actor · General.qinscore",
-      "title": "The Crimson Actor · General",
-      "file": "scores/en-US/The Crimson Actor · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/The Crimson Actor.qinscore",
+      "title": "The Crimson Actor",
+      "file": "scores/en-US/The Crimson Actor.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/en-US/The Little Mermaid · Wo.qinscore",
       "title": "The Little Mermaid · Wo",
       "file": "scores/en-US/The Little Mermaid · Wo.qinscore",
-      "language": "en-US"
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/en-US/The Wind Rises · General.qinscore",
-      "title": "The Wind Rises · General",
-      "file": "scores/en-US/The Wind Rises · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/The Wind Rises.qinscore",
+      "title": "The Wind Rises",
+      "file": "scores/en-US/The Wind Rises.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/en-US/To the Bright Moon · General.qinscore",
-      "title": "To the Bright Moon · General",
-      "file": "scores/en-US/To the Bright Moon · General.qinscore",
-      "language": "en-US"
+      "id": "scores/en-US/To the Bright Moon.qinscore",
+      "title": "To the Bright Moon",
+      "file": "scores/en-US/To the Bright Moon.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/义勇军进行曲 · 通用.qinscore",
-      "title": "义勇军进行曲 · 通用",
-      "file": "scores/zh-CN/义勇军进行曲 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/义勇军进行曲.qinscore",
+      "title": "义勇军进行曲",
+      "file": "scores/zh-CN/义勇军进行曲.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/千本樱 · 通用 · 可变节奏.qinscore",
-      "title": "千本樱 · 通用 · 可变节奏",
-      "file": "scores/zh-CN/千本樱 · 通用 · 可变节奏.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/千本樱 · 可变节奏.qinscore",
+      "title": "千本樱 · 可变节奏",
+      "file": "scores/zh-CN/千本樱 · 可变节奏.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/千本樱 · 通用 · 固定节奏.qinscore",
-      "title": "千本樱 · 通用 · 固定节奏",
-      "file": "scores/zh-CN/千本樱 · 通用 · 固定节奏.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/千本樱 · 固定节奏.qinscore",
+      "title": "千本樱 · 固定节奏",
+      "file": "scores/zh-CN/千本樱 · 固定节奏.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/国际歌 · 通用.qinscore",
-      "title": "国际歌 · 通用",
-      "file": "scores/zh-CN/国际歌 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/国际歌.qinscore",
+      "title": "国际歌",
+      "file": "scores/zh-CN/国际歌.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/大梦的曲调 · 通用.qinscore",
-      "title": "大梦的曲调 · 通用",
-      "file": "scores/zh-CN/大梦的曲调 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/大梦的曲调.qinscore",
+      "title": "大梦的曲调",
+      "file": "scores/zh-CN/大梦的曲调.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/zh-CN/奥黛塔堆雪人 · 沃.qinscore",
       "title": "奥黛塔堆雪人 · 沃",
       "file": "scores/zh-CN/奥黛塔堆雪人 · 沃.qinscore",
-      "language": "zh-CN"
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/zh-CN/孤勇者 · 通用.qinscore",
-      "title": "孤勇者 · 通用",
-      "file": "scores/zh-CN/孤勇者 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/孤勇者.qinscore",
+      "title": "孤勇者",
+      "file": "scores/zh-CN/孤勇者.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/寄明月 · 通用.qinscore",
-      "title": "寄明月 · 通用",
-      "file": "scores/zh-CN/寄明月 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/寄明月.qinscore",
+      "title": "寄明月",
+      "file": "scores/zh-CN/寄明月.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/晴天 · 通用.qinscore",
-      "title": "晴天 · 通用",
-      "file": "scores/zh-CN/晴天 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/晴天.qinscore",
+      "title": "晴天",
+      "file": "scores/zh-CN/晴天.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/歌唱祖国 · 通用.qinscore",
-      "title": "歌唱祖国 · 通用",
-      "file": "scores/zh-CN/歌唱祖国 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/歌唱祖国.qinscore",
+      "title": "歌唱祖国",
+      "file": "scores/zh-CN/歌唱祖国.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/浮光 · 通用.qinscore",
-      "title": "浮光 · 通用",
-      "file": "scores/zh-CN/浮光 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/浮光.qinscore",
+      "title": "浮光",
+      "file": "scores/zh-CN/浮光.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/潮汐 · 通用.qinscore",
-      "title": "潮汐 · 通用",
-      "file": "scores/zh-CN/潮汐 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/潮汐.qinscore",
+      "title": "潮汐",
+      "file": "scores/zh-CN/潮汐.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/爱错 · 通用.qinscore",
-      "title": "爱错 · 通用",
-      "file": "scores/zh-CN/爱错 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/爱错.qinscore",
+      "title": "爱错",
+      "file": "scores/zh-CN/爱错.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/生命线 · 通用.qinscore",
-      "title": "生命线 · 通用",
-      "file": "scores/zh-CN/生命线 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/生命线.qinscore",
+      "title": "生命线",
+      "file": "scores/zh-CN/生命线.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/白月光和朱砂痣 · 通用.qinscore",
-      "title": "白月光和朱砂痣 · 通用",
-      "file": "scores/zh-CN/白月光和朱砂痣 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/白月光和朱砂痣.qinscore",
+      "title": "白月光和朱砂痣",
+      "file": "scores/zh-CN/白月光和朱砂痣.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/zh-CN/精卫.qinscore",
       "title": "精卫",
       "file": "scores/zh-CN/精卫.qinscore",
-      "language": "zh-CN"
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/zh-CN/红色高跟鞋 · 通用.qinscore",
-      "title": "红色高跟鞋 · 通用",
-      "file": "scores/zh-CN/红色高跟鞋 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/红色高跟鞋.qinscore",
+      "title": "红色高跟鞋",
+      "file": "scores/zh-CN/红色高跟鞋.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/zh-CN/美人鱼 · 沃.qinscore",
       "title": "美人鱼 · 沃",
       "file": "scores/zh-CN/美人鱼 · 沃.qinscore",
-      "language": "zh-CN"
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/zh-CN/蒲公英的约定 · 通用.qinscore",
-      "title": "蒲公英的约定 · 通用",
-      "file": "scores/zh-CN/蒲公英的约定 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/蒲公英的约定.qinscore",
+      "title": "蒲公英的约定",
+      "file": "scores/zh-CN/蒲公英的约定.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/让风告诉你 · 通用.qinscore",
-      "title": "让风告诉你 · 通用",
-      "file": "scores/zh-CN/让风告诉你 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/让风告诉你.qinscore",
+      "title": "让风告诉你",
+      "file": "scores/zh-CN/让风告诉你.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/赤伶 · 通用.qinscore",
-      "title": "赤伶 · 通用",
-      "file": "scores/zh-CN/赤伶 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/赤伶.qinscore",
+      "title": "赤伶",
+      "file": "scores/zh-CN/赤伶.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
-      "id": "scores/zh-CN/起风了 · 通用.qinscore",
-      "title": "起风了 · 通用",
-      "file": "scores/zh-CN/起风了 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/起风了.qinscore",
+      "title": "起风了",
+      "file": "scores/zh-CN/起风了.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     },
     {
       "id": "scores/zh-CN/超时空辉夜姬 · 星海降临.qinscore",
       "title": "超时空辉夜姬 · 星海降临",
       "file": "scores/zh-CN/超时空辉夜姬 · 星海降临.qinscore",
-      "language": "zh-CN"
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
     },
     {
       "id": "scores/zh-CN/银月之庭 · 新月的摇篮曲.qinscore",
       "title": "银月之庭 · 新月的摇篮曲",
       "file": "scores/zh-CN/银月之庭 · 新月的摇篮曲.qinscore",
-      "language": "zh-CN"
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
     },
     {
-      "id": "scores/zh-CN/鸳鸯戏 · 通用.qinscore",
-      "title": "鸳鸯戏 · 通用",
-      "file": "scores/zh-CN/鸳鸯戏 · 通用.qinscore",
-      "language": "zh-CN"
+      "id": "scores/zh-CN/鸳鸯戏.qinscore",
+      "title": "鸳鸯戏",
+      "file": "scores/zh-CN/鸳鸯戏.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin",
+        "naraka",
+        "sky",
+        "delta-force",
+        "nte"
+      ]
     }
   ]
 }

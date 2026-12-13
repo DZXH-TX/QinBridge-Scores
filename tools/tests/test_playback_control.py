@@ -53,9 +53,9 @@ class PlaybackControlTests(unittest.TestCase):
             self.assertEqual([{"id": "scores/zh-CN/controlled.qinscore", "file": "scores/zh-CN/controlled.qinscore", "title": value["title"], "language": "zh-CN"}], catalog["scores"])
 
     def test_documented_examples_are_valid(self):
-        for path in (Path(__file__).resolve().parents[2] / "examples").glob("*.qinscore"):
+        for path in (Path(__file__).resolve().parents[2] / "examples").rglob("*.qinscore"):
             with self.subTest(path=path.name):
-                validate_score(path.read_bytes())
+                validate_score(path.read_bytes(), submission=True)
 
 
 class ControlledRepositoryTests(unittest.TestCase):
@@ -65,7 +65,9 @@ class ControlledRepositoryTests(unittest.TestCase):
 
     def test_controlled_score_can_be_data_only_but_infrastructure_cannot(self):
         value = score()
-        value.update(version=2, playbackControl={"bpm": 80, "timing": "SlashBeats"})
+        value.update(releases="text", game="yuanshen", playbackControl={"bpm": 80, "timing": "SlashBeats"})
+        self.catalog["scores"][0]["game"] = ["genshin"]
+        (self.root / "catalog.json").write_bytes(encode(self.catalog))
         (self.root / self.path).write_bytes(encode(value))
         from validate_scores import validate_repository
         self.assertTrue(validate_repository(self.commit(), self.base, root=self.root, workers=1)["data_only"])

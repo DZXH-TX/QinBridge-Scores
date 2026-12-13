@@ -42,8 +42,8 @@ Copyright (c) 2026 DZXH CR Tech<br>
 
 ## 5. 商店条款与联系方式
 
-购买、试用、设备授权、重新下载及退款等事项，按照 Microsoft Store 实际展示的适用规则处理。本文是发布者的软件使用与分发说明；实际交付时应随相应软件版本或商店许可入口一同提供。
+购买、试用、设备授权、重新下载及退款等事项，按照 Microsoft Store 实际展示的适用规则处理。
 
-微软对商店服务与应用许可的说明见 [Microsoft Services Agreement](https://www.microsoft.com/en-us/servicesagreement/) 中的 Store 与 Standard Application License Terms 部分。本文不代表微软向用户作出承诺，也不修改用户与微软之间的协议。
+微软对商店服务与应用许可的说明见 [Microsoft Services Agreement](https://www.microsoft.com/en-us/servicesagreement/) 中的 Store 与 Standard Application License Terms 部分。
 
 软件问题、分发渠道或许可事项可通过[本项目 Issues](https://github.com/DZXH-TX/QinBridge-Scores/issues/new/choose)联系发布者。隐私处理见[琴桥隐私说明](PRIVACY.md)。

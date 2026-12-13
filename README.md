@@ -16,7 +16,7 @@
 
 ---
 
-琴桥的独立乐谱仓库。每份 `.qinscore` 保存一首曲子的谱面与演奏设置。文字谱和 MIDI 谱分别使用 `"releases": "text"` 和 `"releases": "midi"`。更新曲库无需重新安装软件；下载到本地后，也可以离线使用。
+琴桥的独立乐谱仓库。每份曲谱保存曲名、适用游戏、谱面与演奏设置。文字谱和 MIDI 谱分别使用 `"releases": "text"` 和 `"releases": "midi"`。更新曲库无需重新安装软件；下载到本地后，也可以离线使用。
 
 ## 参与琴桥
 
@@ -82,7 +82,7 @@ GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文�
 | `docs/` 和 `authorizations/` | 格式说明、溯源记录及授权凭证 |
 | `tools/` 和 `.github/workflows/` | 校验、索引生成和镜像同步 |
 
-已上线曲目的路径、索引 ID 和文件内容已保留，已安装的旧客户端可继续下载。使用新字段的示例需要新版客户端。
+客户端按 `game` 选择适用曲谱。一首曲子可以支持多个游戏，详见[游戏标识和示例](docs/SCORE-FORMAT.md#适用游戏)。
 
 ## 问题与建议
 
@@ -98,11 +98,11 @@ GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文�
 
 ## 校验与合并
 
-[格式与示例](docs/SCORE-FORMAT.md)说明了文字谱、MIDI、可选播放控制与兼容规则。曲库索引沿用原有协议。
+[格式与示例](docs/SCORE-FORMAT.md)说明了文字谱、MIDI、可选播放控制与兼容规则。目录同时提供适用游戏列表。
 
 提交 PR 后，GitHub Actions 会并行检查 JSON 格式、曲谱类型、`playbackControl`、谱面、参数范围和目录一致性。**仅修改乐谱、目录及可选随谱来源说明，通过检查且满足分支保护规则的非草稿 PR，会由机器人批准并合并。**
 
-校验器只将乐谱作为数据读取，不执行提交中的脚本；“由脚本控制”仅是界面文案，不是可执行脚本。工作流、校验器和文档变更由维护者审核。具体范围、限制和失败处理见[贡献指南](CONTRIBUTING.md#checks)。
+工作流、校验器和文档变更由维护者审核。具体流程见[贡献指南](CONTRIBUTING.md#checks)。
 
 ## 许可与来源
 
@@ -110,17 +110,15 @@ GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文�
 | --- | --- |
 | 仓库工具与 CI 代码 / 配置 | [标准 MIT](LICENSES/MIT.txt) |
 | 本项目原创文档与示例 | [标准 CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
-| 正式乐谱 | 按各曲目的实际授权；CC 是可选项，CI 不要求或核验 CC |
+| 正式乐谱 | 按各曲目的实际授权 |
 | 琴桥软件本体 | [闭源专有软件，仅通过微软商店分发](SOFTWARE-LICENSE.md) |
 
 开发者/发布者：**DZXH CR Tech**<br>
 GitHub 账号：**DZXH-TX**<br>
 说明：DZXH-TX 与 DZXH CR Tech 为同一开发者的 GitHub 账号与微软商店开发者身份。两份标准许可的适用范围见[许可说明](LICENSE.md)。
 
-现有 28 份乐谱的出处、谱面对照和发现的授权声明，记录在[乐谱溯源表](docs/SCORE-PROVENANCE.md)。找到出处不等于取得授权，历史乐谱不会自动套用 CC。
+曲目出处与谱面对照见[乐谱溯源表](docs/SCORE-PROVENANCE.md)。
 
 ---
-
-请在乐谱的 `sourceUrl` 中保留来源链接，并在 PR 中说明作者、来源及分发授权情况。只提交你有权公开分享的乐谱。
 
 [曲库目录](catalog.json) · [隐私说明](PRIVACY.md) · [许可说明](LICENSE.md) · [软件条款](SOFTWARE-LICENSE.md) · [查看 Pull Requests](https://github.com/DZXH-TX/QinBridge-Scores/pulls)

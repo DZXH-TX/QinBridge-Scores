@@ -1,6 +1,7 @@
 {
   "format": "qinbridge.score",
   "releases": "text",
+  "game": ["genshin"],
   "title": "Getting Started · Keyboard",
   "sourceUrl": "",
   "scoreText": "A /S /D /F /\nG /H /J /Q /\n[ASD] /(AQ) /0 /A /",

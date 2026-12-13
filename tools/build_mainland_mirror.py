@@ -9,7 +9,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_scores import ROOT, SCORE_BYTES, CATALOG_BYTES, MAX_SCORES, TOTAL_BYTES, require, score_path, validate_score
+from validate_scores import ROOT, SCORE_BYTES, CATALOG_BYTES, MAX_SCORES, TOTAL_BYTES, require, score_path, validate_score, catalog_entry
 
 
 def build(source: Path, output: Path) -> int:
@@ -28,7 +28,7 @@ def build(source: Path, output: Path) -> int:
         total += len(raw)
         require(total <= TOTAL_BYTES and len(entries) < MAX_SCORES, "Mirror exceeds resource limits")
         score = validate_score(raw)
-        entries.append({"id": relative, "title": score["title"], "file": relative, "language": "zh-CN"})
+        entries.append(catalog_entry(relative, score))
         files.append((relative, raw))
     catalog = (json.dumps({"format": "qinbridge.catalog", "version": 1, "scores": entries},
                           ensure_ascii=False, indent=2) + "\n").encode("utf-8")

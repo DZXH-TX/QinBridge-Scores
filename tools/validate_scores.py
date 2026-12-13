@@ -334,11 +334,45 @@ def validate_midi(midi):
             previous = point["tick"]
 
 
-def validate_score(raw):
+GAME_ALIASES = {
+    "genshin": ("yuanshen", "genshin impact", "genshin lmpact", "genshinimpact", "原神"),
+    "naraka": ("naraka: bladepoint", "永劫无间"),
+    "sky": ("sky: children of the light", "光遇"),
+    "delta-force": ("delta force", "三角洲行动"),
+    "nte": ("neverness to everness", "异环"),
+    "petit-planet": ("petit planet", "星布谷地"),
+}
+GAME_IDS = {name: game for game, aliases in GAME_ALIASES.items() for name in (game, *aliases)}
+
+
+def score_games(value):
+    names = value if type(value) is list else [value]
+    require(0 < len(names) <= len(GAME_ALIASES), "Expected one to six game names")
+    games = set()
+    for name in names:
+        text_field(name, 64)
+        game = GAME_IDS.get(name.strip(" ").lower())
+        require(game is not None, "Unknown game")
+        games.add(game)
+    return [game for game in GAME_ALIASES if game in games]
+
+
+def catalog_entry(path, score):
+    entry = {"id": path, "title": score["title"], "file": path, "language": score_path(path)}
+    if "game" in score:
+        entry["game"] = score_games(score["game"])
+    return entry
+
+
+def validate_score(raw, *, submission=False):
     score = strict_json(raw, SCORE_BYTES)
-    shape(score, ("format", "releases", "version", "title", "sourceUrl", "scoreText", "settings", "playbackControl", "midi"),
+    shape(score, ("format", "releases", "version", "game", "title", "sourceUrl", "scoreText", "settings", "playbackControl", "midi"),
           ("format", "title", "scoreText", "settings"))
     require(score["format"] == "qinbridge.score", "Unsupported score format")
+    if submission:
+        require("releases" in score and "game" in score, "New or updated scores require releases and game")
+    if "game" in score:
+        score_games(score["game"])
     has_midi = "midi" in score
     release = "midi" if has_midi else "text"
     require(score.get("releases", release) == release, "releases must match the score content")
@@ -379,13 +413,13 @@ def tree(ref, root=ROOT):
 
 
 def _validate_blob(item):
-    root, path, oid = item
+    root, path, oid, changed = item
     try:
         raw = git("cat-file", "blob", oid, root=root)
         if path.endswith(SOURCE_SUFFIX):
             validate_source_note(raw)
             return path, None
-        return path, validate_score(raw)["title"]
+        return path, catalog_entry(path, validate_score(raw, submission=changed))
     except (ValueError, UnicodeError) as error:
         raise ValueError(repr(path) + ": " + str(error)) from error
 
@@ -415,17 +449,17 @@ def validate_repository(ref, base=None, root=ROOT, workers=4):
     shape(catalog, ("format", "version", "scores"), ("format", "version", "scores"))
     require(catalog["format"] == "qinbridge.catalog" and type(catalog["version"]) is int and catalog["version"] == 1, "Unsupported catalogue format/version")
     require(type(catalog["scores"]) is list and len(catalog["scores"]) <= MAX_SCORES, "Invalid catalogue entries")
-    jobs = [(str(root), path, entries[path][2]) for path in data_paths]
+    before = tree(base, root) if base else entries
+    jobs = [(str(root), path, entries[path][2], before.get(path) != entries[path]) for path in data_paths]
     if workers == 1:
         parsed = list(map(_validate_blob, jobs))
     else:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             parsed = list(pool.map(_validate_blob, jobs, chunksize=1))
-    expected = [{"id": path, "title": title, "file": path, "language": score_path(path)} for path, title in parsed if title is not None]
-    require(catalog["scores"] == expected, "Catalogue must exactly match the sorted score files, titles, IDs, and languages; run tools/build_catalog.py")
+    expected = [entry for _, entry in parsed if entry is not None]
+    require(catalog["scores"] == expected, "Catalogue must exactly match the sorted score files, titles, IDs, languages, and games; run tools/build_catalog.py")
     data_only = False
     if base:
-        before = tree(base, root)
         changed = {path for path in entries.keys() | before.keys() if entries.get(path) != before.get(path)}
         data_only = 0 < len(changed) <= 200
         for path in changed:

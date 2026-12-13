@@ -9,7 +9,7 @@ from build_mainland_mirror import build
 
 
 def sample(title):
-    return json.dumps({"format": "qinbridge.score", "version": 1, "title": title,
+    return json.dumps({"format": "qinbridge.score", "releases": "text", "game": "yuanshen", "title": title,
                        "sourceUrl": "https://example.com/original", "scoreText": "(AS) D",
                        "settings": {}}, ensure_ascii=False).encode("utf-8")
 
@@ -34,7 +34,7 @@ class MainlandMirrorTests(unittest.TestCase):
                              {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()})
             self.assertEqual(raw, (output / "scores/zh-CN/中文 #1.qinscore").read_bytes())
             self.assertEqual([{"id": "scores/zh-CN/中文 #1.qinscore", "title": "中文曲谱",
-                               "file": "scores/zh-CN/中文 #1.qinscore", "language": "zh-CN"}],
+                               "file": "scores/zh-CN/中文 #1.qinscore", "language": "zh-CN", "game": ["genshin"]}],
                              json.loads((output / "catalog.json").read_bytes())["scores"])
 
     def test_invalid_score_leaves_no_uploadable_payload(self):

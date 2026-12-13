@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "玛丽有只小羊羔",
+  "sourceUrl": "",
+  "scoreText": "3/2/1/2/\n3/3/3/0/\n2/2/2/0/\n3/5/5/0/\n3/2/1/2/\n3/3/3/3/\n2/2/3/2/\n1/0/0/0/",
+  "settings": {
+    "rhythm": {
+      "bpm": 100,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "小兔子乖乖",
+  "sourceUrl": "",
+  "scoreText": "5/1/6/5/5/3/5/6/1/5/5/\n6/5/3/2/2/3/5/3/2/3/1/\n6/5/6/5/3/6/5/5/5/3/2/1/\n1/1/2/3/1/",
+  "settings": {
+    "rhythm": {
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "洋娃娃和小熊跳舞",
+  "sourceUrl": "",
+  "scoreText": "1/2/3/4/5/5/5/4/3/\n4/4/3/2/1/3/5/\n1/2/3/4/5/5/5/4/3/\n4/4/3/2/1/3/1/",
+  "settings": {
+    "rhythm": {
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

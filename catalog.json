@@ -3,18 +3,9 @@
   "version": 1,
   "scores": [
     {
-      "id": "scores/en-US/Court of the Silver Moon · Lullaby of the New Moon.qinscore",
-      "title": "Court of the Silver Moon · Lullaby of the New Moon",
-      "file": "scores/en-US/Court of the Silver Moon · Lullaby of the New Moon.qinscore",
-      "language": "en-US",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/en-US/Fleeting Light.qinscore",
+      "id": "scores/General/Fleeting Light.qinscore",
       "title": "Fleeting Light",
-      "file": "scores/en-US/Fleeting Light.qinscore",
+      "file": "scores/General/Fleeting Light.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -25,18 +16,9 @@
       ]
     },
     {
-      "id": "scores/en-US/Jingwei.qinscore",
-      "title": "Jingwei",
-      "file": "scores/en-US/Jingwei.qinscore",
-      "language": "en-US",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/en-US/Let the Wind Tell You.qinscore",
+      "id": "scores/General/Let the Wind Tell You.qinscore",
       "title": "Let the Wind Tell You",
-      "file": "scores/en-US/Let the Wind Tell You.qinscore",
+      "file": "scores/General/Let the Wind Tell You.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -47,9 +29,9 @@
       ]
     },
     {
-      "id": "scores/en-US/Lifeline.qinscore",
+      "id": "scores/General/Lifeline.qinscore",
       "title": "Lifeline",
-      "file": "scores/en-US/Lifeline.qinscore",
+      "file": "scores/General/Lifeline.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -60,9 +42,9 @@
       ]
     },
     {
-      "id": "scores/en-US/Mandarin Ducks' Play.qinscore",
+      "id": "scores/General/Mandarin Ducks' Play.qinscore",
       "title": "Mandarin Ducks' Play",
-      "file": "scores/en-US/Mandarin Ducks' Play.qinscore",
+      "file": "scores/General/Mandarin Ducks' Play.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -73,9 +55,9 @@
       ]
     },
     {
-      "id": "scores/en-US/Ode to the Motherland.qinscore",
+      "id": "scores/General/Ode to the Motherland.qinscore",
       "title": "Ode to the Motherland",
-      "file": "scores/en-US/Ode to the Motherland.qinscore",
+      "file": "scores/General/Ode to the Motherland.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -86,18 +68,9 @@
       ]
     },
     {
-      "id": "scores/en-US/Odette Builds a Snowman · Wo.qinscore",
-      "title": "Odette Builds a Snowman · Wo",
-      "file": "scores/en-US/Odette Builds a Snowman · Wo.qinscore",
-      "language": "en-US",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/en-US/Red High Heels.qinscore",
+      "id": "scores/General/Red High Heels.qinscore",
       "title": "Red High Heels",
-      "file": "scores/en-US/Red High Heels.qinscore",
+      "file": "scores/General/Red High Heels.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -108,18 +81,9 @@
       ]
     },
     {
-      "id": "scores/en-US/Super Dimension Princess Kaguya · Descent of the Starry Sea.qinscore",
-      "title": "Super Dimension Princess Kaguya · Descent of the Starry Sea",
-      "file": "scores/en-US/Super Dimension Princess Kaguya · Descent of the Starry Sea.qinscore",
-      "language": "en-US",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/en-US/The Crimson Actor.qinscore",
+      "id": "scores/General/The Crimson Actor.qinscore",
       "title": "The Crimson Actor",
-      "file": "scores/en-US/The Crimson Actor.qinscore",
+      "file": "scores/General/The Crimson Actor.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -130,18 +94,9 @@
       ]
     },
     {
-      "id": "scores/en-US/The Little Mermaid · Wo.qinscore",
-      "title": "The Little Mermaid · Wo",
-      "file": "scores/en-US/The Little Mermaid · Wo.qinscore",
-      "language": "en-US",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/en-US/The Wind Rises.qinscore",
+      "id": "scores/General/The Wind Rises.qinscore",
       "title": "The Wind Rises",
-      "file": "scores/en-US/The Wind Rises.qinscore",
+      "file": "scores/General/The Wind Rises.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -152,9 +107,9 @@
       ]
     },
     {
-      "id": "scores/en-US/To the Bright Moon.qinscore",
+      "id": "scores/General/To the Bright Moon.qinscore",
       "title": "To the Bright Moon",
-      "file": "scores/en-US/To the Bright Moon.qinscore",
+      "file": "scores/General/To the Bright Moon.qinscore",
       "language": "en-US",
       "game": [
         "genshin",
@@ -165,9 +120,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/义勇军进行曲.qinscore",
+      "id": "scores/General/义勇军进行曲.qinscore",
       "title": "义勇军进行曲",
-      "file": "scores/zh-CN/义勇军进行曲.qinscore",
+      "file": "scores/General/义勇军进行曲.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -178,9 +133,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/千本樱 · 可变节奏.qinscore",
+      "id": "scores/General/千本樱 · 可变节奏.qinscore",
       "title": "千本樱 · 可变节奏",
-      "file": "scores/zh-CN/千本樱 · 可变节奏.qinscore",
+      "file": "scores/General/千本樱 · 可变节奏.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -191,9 +146,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/千本樱 · 固定节奏.qinscore",
+      "id": "scores/General/千本樱 · 固定节奏.qinscore",
       "title": "千本樱 · 固定节奏",
-      "file": "scores/zh-CN/千本樱 · 固定节奏.qinscore",
+      "file": "scores/General/千本樱 · 固定节奏.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -204,9 +159,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/国际歌.qinscore",
+      "id": "scores/General/国际歌.qinscore",
       "title": "国际歌",
-      "file": "scores/zh-CN/国际歌.qinscore",
+      "file": "scores/General/国际歌.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -217,9 +172,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/大梦的曲调.qinscore",
+      "id": "scores/General/大梦的曲调.qinscore",
       "title": "大梦的曲调",
-      "file": "scores/zh-CN/大梦的曲调.qinscore",
+      "file": "scores/General/大梦的曲调.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -230,18 +185,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/奥黛塔堆雪人 · 沃.qinscore",
-      "title": "奥黛塔堆雪人 · 沃",
-      "file": "scores/zh-CN/奥黛塔堆雪人 · 沃.qinscore",
-      "language": "zh-CN",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/zh-CN/孤勇者.qinscore",
+      "id": "scores/General/孤勇者.qinscore",
       "title": "孤勇者",
-      "file": "scores/zh-CN/孤勇者.qinscore",
+      "file": "scores/General/孤勇者.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -252,9 +198,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/寄明月.qinscore",
+      "id": "scores/General/寄明月.qinscore",
       "title": "寄明月",
-      "file": "scores/zh-CN/寄明月.qinscore",
+      "file": "scores/General/寄明月.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -265,9 +211,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/晴天.qinscore",
+      "id": "scores/General/晴天.qinscore",
       "title": "晴天",
-      "file": "scores/zh-CN/晴天.qinscore",
+      "file": "scores/General/晴天.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -278,9 +224,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/歌唱祖国.qinscore",
+      "id": "scores/General/歌唱祖国.qinscore",
       "title": "歌唱祖国",
-      "file": "scores/zh-CN/歌唱祖国.qinscore",
+      "file": "scores/General/歌唱祖国.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -291,9 +237,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/浮光.qinscore",
+      "id": "scores/General/浮光.qinscore",
       "title": "浮光",
-      "file": "scores/zh-CN/浮光.qinscore",
+      "file": "scores/General/浮光.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -304,9 +250,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/潮汐.qinscore",
+      "id": "scores/General/潮汐.qinscore",
       "title": "潮汐",
-      "file": "scores/zh-CN/潮汐.qinscore",
+      "file": "scores/General/潮汐.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -317,9 +263,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/爱错.qinscore",
+      "id": "scores/General/爱错.qinscore",
       "title": "爱错",
-      "file": "scores/zh-CN/爱错.qinscore",
+      "file": "scores/General/爱错.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -330,9 +276,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/生命线.qinscore",
+      "id": "scores/General/生命线.qinscore",
       "title": "生命线",
-      "file": "scores/zh-CN/生命线.qinscore",
+      "file": "scores/General/生命线.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -343,9 +289,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/白月光和朱砂痣.qinscore",
+      "id": "scores/General/白月光和朱砂痣.qinscore",
       "title": "白月光和朱砂痣",
-      "file": "scores/zh-CN/白月光和朱砂痣.qinscore",
+      "file": "scores/General/白月光和朱砂痣.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -356,18 +302,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/精卫.qinscore",
-      "title": "精卫",
-      "file": "scores/zh-CN/精卫.qinscore",
-      "language": "zh-CN",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/zh-CN/红色高跟鞋.qinscore",
+      "id": "scores/General/红色高跟鞋.qinscore",
       "title": "红色高跟鞋",
-      "file": "scores/zh-CN/红色高跟鞋.qinscore",
+      "file": "scores/General/红色高跟鞋.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -378,18 +315,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/美人鱼 · 沃.qinscore",
-      "title": "美人鱼 · 沃",
-      "file": "scores/zh-CN/美人鱼 · 沃.qinscore",
-      "language": "zh-CN",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/zh-CN/蒲公英的约定.qinscore",
+      "id": "scores/General/蒲公英的约定.qinscore",
       "title": "蒲公英的约定",
-      "file": "scores/zh-CN/蒲公英的约定.qinscore",
+      "file": "scores/General/蒲公英的约定.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -400,9 +328,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/让风告诉你.qinscore",
+      "id": "scores/General/让风告诉你.qinscore",
       "title": "让风告诉你",
-      "file": "scores/zh-CN/让风告诉你.qinscore",
+      "file": "scores/General/让风告诉你.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -413,9 +341,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/赤伶.qinscore",
+      "id": "scores/General/赤伶.qinscore",
       "title": "赤伶",
-      "file": "scores/zh-CN/赤伶.qinscore",
+      "file": "scores/General/赤伶.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -426,9 +354,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/起风了.qinscore",
+      "id": "scores/General/起风了.qinscore",
       "title": "起风了",
-      "file": "scores/zh-CN/起风了.qinscore",
+      "file": "scores/General/起风了.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -439,27 +367,9 @@
       ]
     },
     {
-      "id": "scores/zh-CN/超时空辉夜姬 · 星海降临.qinscore",
-      "title": "超时空辉夜姬 · 星海降临",
-      "file": "scores/zh-CN/超时空辉夜姬 · 星海降临.qinscore",
-      "language": "zh-CN",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/zh-CN/银月之庭 · 新月的摇篮曲.qinscore",
-      "title": "银月之庭 · 新月的摇篮曲",
-      "file": "scores/zh-CN/银月之庭 · 新月的摇篮曲.qinscore",
-      "language": "zh-CN",
-      "game": [
-        "genshin"
-      ]
-    },
-    {
-      "id": "scores/zh-CN/鸳鸯戏.qinscore",
+      "id": "scores/General/鸳鸯戏.qinscore",
       "title": "鸳鸯戏",
-      "file": "scores/zh-CN/鸳鸯戏.qinscore",
+      "file": "scores/General/鸳鸯戏.qinscore",
       "language": "zh-CN",
       "game": [
         "genshin",
@@ -467,6 +377,303 @@
         "sky",
         "delta-force",
         "nte"
+      ]
+    },
+    {
+      "id": "scores/genshin/Court of the Silver Moon · Lullaby of the New Moon.qinscore",
+      "title": "Court of the Silver Moon · Lullaby of the New Moon",
+      "file": "scores/genshin/Court of the Silver Moon · Lullaby of the New Moon.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/Jingwei.qinscore",
+      "title": "Jingwei",
+      "file": "scores/genshin/Jingwei.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/Odette Builds a Snowman · Wo.qinscore",
+      "title": "Odette Builds a Snowman · Wo",
+      "file": "scores/genshin/Odette Builds a Snowman · Wo.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/Super Dimension Princess Kaguya · Descent of the Starry Sea.qinscore",
+      "title": "Super Dimension Princess Kaguya · Descent of the Starry Sea",
+      "file": "scores/genshin/Super Dimension Princess Kaguya · Descent of the Starry Sea.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/The Little Mermaid · Wo.qinscore",
+      "title": "The Little Mermaid · Wo",
+      "file": "scores/genshin/The Little Mermaid · Wo.qinscore",
+      "language": "en-US",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/奥黛塔堆雪人 · 沃.qinscore",
+      "title": "奥黛塔堆雪人 · 沃",
+      "file": "scores/genshin/奥黛塔堆雪人 · 沃.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/精卫.qinscore",
+      "title": "精卫",
+      "file": "scores/genshin/精卫.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/美人鱼 · 沃.qinscore",
+      "title": "美人鱼 · 沃",
+      "file": "scores/genshin/美人鱼 · 沃.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/超时空辉夜姬 · 星海降临.qinscore",
+      "title": "超时空辉夜姬 · 星海降临",
+      "file": "scores/genshin/超时空辉夜姬 · 星海降临.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/genshin/银月之庭 · 新月的摇篮曲.qinscore",
+      "title": "银月之庭 · 新月的摇篮曲",
+      "file": "scores/genshin/银月之庭 · 新月的摇篮曲.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "genshin"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/cant-help-falling.qinscore",
+      "title": "情非得已",
+      "file": "scores/petit-planet/cant-help-falling.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/chengdu.qinscore",
+      "title": "成都",
+      "file": "scores/petit-planet/chengdu.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/clap-your-hands.qinscore",
+      "title": "小手拍拍",
+      "file": "scores/petit-planet/clap-your-hands.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/dancing-bear.qinscore",
+      "title": "洋娃娃和小熊跳舞",
+      "file": "scores/petit-planet/dancing-bear.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/fairy-tale.qinscore",
+      "title": "童话",
+      "file": "scores/petit-planet/fairy-tale.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/friends-wine.qinscore",
+      "title": "朋友的酒",
+      "file": "scores/petit-planet/friends-wine.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/jingle-image.qinscore",
+      "title": "铃儿响叮当（图片谱）",
+      "file": "scores/petit-planet/jingle-image.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/jingle-text.qinscore",
+      "title": "铃儿响叮当（文本谱）",
+      "file": "scores/petit-planet/jingle-text.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/kindergarten.qinscore",
+      "title": "我上幼儿园",
+      "file": "scores/petit-planet/kindergarten.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/listen-to-mom.qinscore",
+      "title": "听妈妈的话",
+      "file": "scores/petit-planet/listen-to-mom.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/little-lamb.qinscore",
+      "title": "玛丽有只小羊羔",
+      "file": "scores/petit-planet/little-lamb.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/little-rabbit.qinscore",
+      "title": "小兔子乖乖",
+      "file": "scores/petit-planet/little-rabbit.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/little-star.qinscore",
+      "title": "小星星",
+      "file": "scores/petit-planet/little-star.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/ode-to-joy.qinscore",
+      "title": "欢乐颂",
+      "file": "scores/petit-planet/ode-to-joy.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/rain-love.qinscore",
+      "title": "雨爱",
+      "file": "scores/petit-planet/rain-love.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/rice-fragrance.qinscore",
+      "title": "稻香",
+      "file": "scores/petit-planet/rice-fragrance.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/stranded.qinscore",
+      "title": "搁浅",
+      "file": "scores/petit-planet/stranded.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/sweet.qinscore",
+      "title": "甜甜的",
+      "file": "scores/petit-planet/sweet.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/thank-you.qinscore",
+      "title": "我说谢谢你",
+      "file": "scores/petit-planet/thank-you.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/the-painter.qinscore",
+      "title": "粉刷匠",
+      "file": "scores/petit-planet/the-painter.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/tornado.qinscore",
+      "title": "龙卷风",
+      "file": "scores/petit-planet/tornado.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/two-tigers.qinscore",
+      "title": "两只老虎",
+      "file": "scores/petit-planet/two-tigers.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
+      ]
+    },
+    {
+      "id": "scores/petit-planet/wind-rises.qinscore",
+      "title": "起风了",
+      "file": "scores/petit-planet/wind-rises.qinscore",
+      "language": "zh-CN",
+      "game": [
+        "petit-planet"
       ]
     }
   ]

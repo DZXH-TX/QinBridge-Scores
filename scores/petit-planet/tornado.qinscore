@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "龙卷风",
+  "sourceUrl": "",
+  "scoreText": "5/4/3/3/4/5/5/4/3/3/6/\n5/4/3/3/4/5/5/4/3/3/\n1/2/3/5/5/1/2/3/5/5/\n1/2/1/2/1/2/3/2/",
+  "settings": {
+    "rhythm": {
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

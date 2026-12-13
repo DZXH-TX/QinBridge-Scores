@@ -16,7 +16,5 @@
 /scores/nte/*.qinscore.source.json
 /scores/petit-planet/*.qinscore
 /scores/petit-planet/*.qinscore.source.json
-/scores/zh-CN/*.qinscore
-/scores/zh-CN/*.qinscore.source.json
-/scores/en-US/*.qinscore
-/scores/en-US/*.qinscore.source.json
+/scores/honor-of-kings-world/*.qinscore
+/scores/honor-of-kings-world/*.qinscore.source.json

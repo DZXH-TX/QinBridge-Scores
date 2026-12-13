@@ -36,7 +36,9 @@ class JsonAndScoreTests(unittest.TestCase):
         for name in ("原神", "yuanshen", "Genshin Impact", " Genshin lmpact ", ["GENSHIN", "YuanShen"]):
             valid = validate_score(encode(dict(sample, game=name)), submission=True)
             self.assertEqual(["genshin"], catalog_entry("scores/genshin/test.qinscore", valid)["game"])
-        for game in ("", None, 1, True, [], {}, "General", "通用", "genshin\n", ["sky", None], ["sky"] * 7):
+        valid = validate_score(encode(dict(sample, game="王者荣耀：世界")), submission=True)
+        self.assertEqual(["honor-of-kings-world"], catalog_entry("scores/honor-of-kings-world/test.qinscore", valid)["game"])
+        for game in ("", None, 1, True, [], {}, "General", "通用", "genshin\n", ["sky", None], ["sky"] * 8):
             with self.subTest(game=game), self.assertRaises(ValueError):
                 validate_score(encode(dict(sample, game=game)))
         for value in (sample, dict(score(), game="genshin")):

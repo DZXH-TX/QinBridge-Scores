@@ -14,14 +14,15 @@
 
 - 每个文件保存一首乐谱，使用 UTF-8 JSON。
 - 有来源网页时，将 HTTP(S) 链接填入 `sourceUrl`；没有链接时保留空字符串。
-- 在 PR 说明中补充作者、来源、适用游戏 / 乐器和分发授权情况；也可以附上下面介绍的来源说明文件。不要在 `.qinscore` 内自行增加 `author`、`game` 等字段。可用字段见[格式说明](docs/SCORE-FORMAT.md)。
+- 每份新增或修订的乐谱都要填写 `releases` 和 `game`。单游戏示例为 `"game": "yuanshen"`，多游戏示例为 `"game": ["genshin", "sky"]`。参见[游戏标识和别名](docs/SCORE-FORMAT.md#适用游戏)。
+- 在 PR 说明中写明作者、来源、适用乐器和分发授权。也可添加独立的来源说明文件。
 - 一种语言的版本即可提交，不要求同时提供中英文。
 
-乐谱**不强制采用 CC BY-SA 4.0**，也不要求填写许可字段。愿意采用 CC 时，请先确认自己有权作出该授权；未注明 CC 的内容不被默认视为 CC。无论选择何种许可，都应有权公开提交内容并遵守原作者的要求。CI 不进行版权授权判断，具体范围见[许可说明](LICENSE.md)。
+请提交有权公开分享的乐谱并保留原作者的署名和使用条件。详见[许可说明](LICENSE.md)。
 
 ### 文件控制播放参数（可选）
 
-文字谱可以用顶层 `playbackControl` 声明要接管的播放参数。播放、预览和摘要都按“文件 `playbackControl` 覆盖值 > 当前可编辑设置（初值为 `settings`）”取值；只有出现的字段会被接管和锁定，未出现的字段仍可编辑。拍号分子 `beatsPerBar` 与分母 `beatUnit` 可分别控制。节奏被接管时界面文字显示“由脚本控制”，但底层仍按 `timing` 枚举计时，这不是 Lua/JS 执行脚本。
+文字谱可以用顶层 `playbackControl` 声明要接管的播放参数。播放、预览和摘要都按“文件 `playbackControl` 覆盖值 > 当前可编辑设置（初值为 `settings`）”取值；只有出现的字段会被接管和锁定，未出现的字段仍可编辑。拍号分子 `beatsPerBar` 与分母 `beatUnit` 可分别控制。节奏被接管时界面文字显示“由脚本控制”，但底层仍按 `timing` 枚举计时。
 
 - 普通文字谱省略 `playbackControl`。
 - `playbackControl` 出现时须包含至少一个字段。
@@ -84,9 +85,9 @@ git commit -m "Add a score"
 python -I tools/validate_scores.py --workers 4
 ```
 
-`build_catalog.py` 会检查工作区的乐谱并生成 `catalog.json`，目录中的 ID、标题、路径和语言由脚本填写，不需要手工编辑。
+`build_catalog.py` 会检查工作区的乐谱并生成 `catalog.json`，目录中的 ID、标题、路径、语言和游戏标识由脚本填写，不需要手工编辑。
 
-提交前请同步最新的 `main`。旧谱沿用原来的数据，校验器根据实际内容识别类型。新导出的曲谱需要支持 `releases` 的客户端。`catalog.json` 由工具生成。
+提交前请同步最新的 `main`。旧谱投稿时补齐游戏标识和曲谱类型。
 
 **最后一条命令验证的是刚刚创建的 Git 提交。** 所以要先 `git commit`，再运行它；只修改文件而未提交时，它仍会读取旧版本。
 
@@ -132,14 +133,12 @@ PR 标题可以写“新增《曲名》中文乐谱”或“修正《曲名》�
 自动流程最多使用 4 个进程并行解析曲谱。只有同时满足以下条件时，PR 才会自动批准、合并：
 
 - 变更仅涉及 `catalog.json`、两个语言目录中的 `.qinscore` 及对应的 `.qinscore.source.json`，合计不超过 200 个文件。
-- 完整目录与全部曲谱一致，JSON、版本、`playbackControl`、谱面和参数校验通过；来源说明通过数据格式、路径关联及资源限制检查。
+- 完整目录与全部曲谱一致，JSON、游戏、类型、`playbackControl`、谱面和参数校验通过；来源说明通过数据格式、路径关联及资源限制检查。
 - `playbackControl` 仅适用于文字谱。使用控制字段时，合并后的每格时长须为 20–2000 毫秒。
 - PR 不是草稿，分支已更新至最新 `main`。
 - 没有待处理的“请求更改”，并满足必需检查、审批和会话解决等分支保护规则。
 
 工作流、工具、文档等变更由维护者审核。基础设施 PR 由维护者合并。GitHub 要求首次贡献者授权运行 Actions 时，需要等待维护者批准运行。
-
-**来源说明及 CC 许可均不是必填项。** CI 不要求、识别或验证某一种版权许可；不标 CC、选择其他许可或仅填写署名，不会因此失去自动批准与合并资格。
 
 PR 有新提交后会重新检查，旧批准失效。主分支更新后，请同步最新 `main` 到你的分支，解决冲突、重新生成目录并提交；已修复的审查意见仍需要标记为解决。如果条件满足后合并任务仍未继续，可在 Actions 中重新运行相关检查，或请维护者处理。
 
@@ -147,9 +146,11 @@ PR 有新提交后会重新检查，旧批准失效。主分支更新后，请�
 
 | 提示 / 现象 | 处理方式 |
 | --- | --- |
+| `New or updated scores require releases and game` | 补齐曲谱类型和适用游戏 |
+| `Unknown game` | 按[标识表](docs/SCORE-FORMAT.md#适用游戏)检查每个游戏名称 |
 | `Unknown JSON fields` | 删除未定义字段；署名等信息写在 PR 或 `.qinscore.source.json` 中。曲谱字段以格式说明为准 |
 | `releases must match the score content` | 文字谱使用 `text`，包含 `midi` 音符数据的曲谱使用 `midi` |
-| `Version 2 requires nonempty playbackControl` / `File control must contain non-null parameters` | 确认 `playbackControl` 至少有一个字段、没有 `null`；再按提示检查类型、范围和合并后的每格时长 |
+| `playbackControl must be a nonempty object` / `File control must contain non-null parameters` | 确认 `playbackControl` 至少有一个字段、没有 `null`；再按提示检查类型、范围和合并后的每格时长 |
 | `Duplicate JSON key` | 同一个对象中不能重复填写同名字段 |
 | `Catalogue must exactly match` | 重新运行 `build_catalog.py`，将曲谱与目录一起提交 |
 | `Invalid keyboard note` / `Invalid numeric note` | 检查记谱方式与 `settings.score.notation` 是否一致 |
@@ -163,7 +164,7 @@ PR 有新提交后会重新检查，旧批准失效。主分支更新后，请�
 
 `Score checks` 使用只读权限。独立的 `workflow_run` 流程从主分支加载校验器，重新验证当前 PR 的固定提交。候选文件只从 Git blob 读取，不检出或执行 PR 中的脚本，也不读取上游工作流的产物或缓存。批准任务只接收固定 SHA 和校验结论，并在提交审批和合并时再次核对 PR。
 
-客户端通过 `catalog.json` 获取正式曲谱的路径。机器人只校验数据、不执行乐谱内容；“由脚本控制”仅为界面文案。自动批准仍只针对仅改数据文件（`catalog.json`、`scores/` 下的曲谱及来源说明）的 PR；`tools/`、`docs/`、`examples/`、工作流等基础设施改动一律人工审核。
+客户端从目录获取曲谱路径和适用游戏。工具、工作流、示例和文档由维护者审核。
 
 `main` 要求 `qinbridge/score-security` 检查、一份批准及适用的 CODEOWNERS 审核；开启旧批准失效、分支保持最新和会话解决要求，禁止强推和删除。维护者保留管理员手动处理权限。
 

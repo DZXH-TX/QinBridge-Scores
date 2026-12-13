@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · [下载数字谱示例](../examples/text/numbers.qinscore) · [下载键盘谱示例](../examples/text/keyboard.qinscore) · [下载文件控制示例](../examples/text/file-controlled.qinscore)
 
-`.qinscore` 是保存一首乐谱的 UTF-8 JSON 文件。可以用文本编辑器查看，也可以直接从琴桥导出。文字谱可包含文件控制参数（`playbackControl`），MIDI 曲谱包含音符与节奏数据（`midi`）。这些都是声明式数据，不包含也不执行 Lua、JavaScript 等脚本。
+`.qinscore` 是保存一首乐谱的 UTF-8 JSON 文件。可以用文本编辑器查看，也可以直接从琴桥导出。文字谱可包含文件控制参数（`playbackControl`），MIDI 曲谱包含音符与节奏数据（`midi`）。
 
 ## 一份完整的数字谱
 
@@ -12,6 +12,7 @@
 {
   "format": "qinbridge.score",
   "releases": "text",
+  "game": ["genshin"],
   "title": "入门练习 · 数字谱",
   "sourceUrl": "",
   "scoreText": "1 /2 /3 /4 /\n5 /6 /7 /+1 /\n[123] /(1+1) /0 /1 /",
@@ -42,7 +43,8 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 | 字段 | 必填 | 含义 |
 | --- | --- | --- |
 | `format` | 是 | 固定为 `"qinbridge.score"` |
-| `releases` | 新导出使用 | `"text"` 表示文字谱，`"midi"` 表示 MIDI 曲谱。省略时根据 `midi` 字段识别类型 |
+| `releases` | 投稿必填 | 文字谱填 `"text"`，MIDI 谱填 `"midi"` |
+| `game` | 投稿必填 | 适用游戏，单个名称或非空数组，见下表 |
 | `title` | 是 | 非空曲名，最多 256 个字符；语言与投稿目录对应 |
 | `sourceUrl` | 否 | 来源 HTTP(S) 地址，或空字符串；最多 2048 个字符 |
 | `scoreText` | 是 | 文字谱使用非空谱面文本。MIDI 曲谱导出为空字符串，音符读取自 `midi` |
@@ -50,15 +52,32 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 | `playbackControl` | 文字谱可选 | 文件控制播放参数对象，出现时至少包含一个字段。见[文件控制播放参数](#playback-control) |
 | `midi` | MIDI 曲谱必填 | 原始 MIDI 音符、速度、拍号及音轨数据；必填，不能与 `playbackControl` 并用 |
 
-旧 v1、v2、v3 曲谱可直接导入。新版客户端忽略旧 `version` 字段的值，根据 `midi` 和 `playbackControl` 处理内容。已上线曲目在迁移期间保留旧客户端可读的文件。
+## 适用游戏
 
-标题、来源等元数据不接受控制字符。作者、适用游戏和分发授权情况写在 **PR 说明** 或可选的[随谱来源说明](#source-notes)中，不要自行加入 `.qinscore` 字段。来源网址仅作为资料保存，仓库校验时不会访问它。
+新增或更新曲谱时填写以下标识。PC 和安卓按游戏筛选，曲名和文件名只写作品名与版本区别。
+
+| 标识 | 适用游戏 | 其他写法 |
+| --- | --- | --- |
+| `genshin` | 原神 | yuanshen、Genshin Impact、Genshin lmpact、GenshinImpact |
+| `naraka` | 永劫无间 | NARAKA: BLADEPOINT |
+| `sky` | 光遇 | Sky: Children of the Light |
+| `delta-force` | 三角洲行动 | Delta Force |
+| `nte` | 异环 | Neverness to Everness |
+| `petit-planet` | 星布谷地 | Petit Planet |
+
+标识、中文名和其他写法均可。英文忽略大小写，首尾普通空格会去掉。数组可填 1 到 6 项。目录和客户端导出按上表顺序写入去重后的标识数组。
+
+单游戏可写 `"game": "yuanshen"`。多游戏示例为 `"game": ["genshin", "naraka", "sky", "delta-force", "nte"]`。每个标识只代表一个游戏，后续新增游戏需要单独添加。
+
+本地旧谱仍可按内容导入。客户端按 `midi` 字段判断类型，忽略旧版 `version` 值。
+
+标题和来源使用单行文本。作者、补充署名与许可信息写在 PR 说明或[随谱来源说明](#source-notes)中。
 
 <a id="midi"></a>
 
 ## MIDI 曲谱
 
-[完整 MIDI 示例](../examples/midi/midi.qinscore)是用于说明协议的单音测试数据，不是正式曲库作品。MIDI 导出保留原始 tick、音高和时长，不转换为有损文字谱。`settings.score` 必须使用 `notation: "Midi"`、`timing: "SlashBeats"`；通用 `settings` 仍须满足既有范围，实际速度和拍号读取自 `midi`。
+[完整 MIDI 示例](../examples/midi/midi.qinscore)使用单音测试数据。MIDI 导出保留原始 tick、音高和时长，不转换为有损文字谱。`settings.score` 必须使用 `notation: "Midi"`、`timing: "SlashBeats"`；通用 `settings` 仍须满足既有范围，实际速度和拍号读取自 `midi`。
 
 | `midi` 字段 | 校验规则 |
 | --- | --- |
@@ -71,7 +90,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 | `transposeSemitones` | 可选，整数 −24–24，缺省 0 |
 | `ignoredExpressionEvents`、`unpairedNoteEvents` | 可选，非负 32 位整数，缺省 0 |
 
-至少有一个所选音轨包含非打击乐音符（`channel != 9`）。所有层级严格拒绝未知字段、重复 JSON 键、错误数值类型及非有限值。JSON 文件仍限制为 4 MiB；最多 100000 个音符不代表全部能装进此大小限制。`catalog.json` 继续使用原有目录协议。校验器只读取数据，不调用 MIDI 播放器或执行文件内容。
+至少有一个所选音轨包含非打击乐音符（`channel != 9`）。所有层级严格拒绝未知字段、重复 JSON 键、错误数值类型及非有限值。每份 JSON 文件最多 4 MiB。
 
 ## 数字谱与键盘谱
 
@@ -125,11 +144,11 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 ## 文件控制播放参数（可选）
 
-`playbackControl` 是文字谱的可选顶层对象，让乐谱文件接管部分播放参数。它是声明式数据，不是 Lua / JavaScript 等可执行脚本；播放、预览和摘要都按同一优先级取值：
+`playbackControl` 是文字谱的可选顶层对象，让乐谱文件接管部分播放参数。播放、预览和摘要都按同一优先级取值：
 
 > 文件中的 `playbackControl` 覆盖值 > 当前可编辑设置（初值为 `settings`）
 
-只有 `playbackControl` 中出现的字段会被接管并在界面中锁定，未出现的字段仍可编辑。`beatsPerBar`（拍号分子）和 `beatUnit`（拍号分母）分别独立控制。仅当 `playbackControl.timing` 存在时，节奏读取方式显示“由脚本控制”；底层真实计时模式仍取 `timing` 枚举值（`SpaceGrid` 或 `SlashBeats`），“脚本”仅是界面文案，不会执行任何脚本。
+只有 `playbackControl` 中出现的字段会被接管并在界面中锁定，未出现的字段仍可编辑。`beatsPerBar`（拍号分子）和 `beatUnit`（拍号分母）分别独立控制。仅当 `playbackControl.timing` 存在时，节奏读取方式显示“由脚本控制”；底层真实计时模式仍取 `timing` 枚举值（`SpaceGrid` 或 `SlashBeats`）。
 
 ### 版本规则
 
@@ -170,7 +189,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 }
 ```
 
-文字谱统一使用 `"releases": "text"`。`catalog.json` 仍为 `version: 1`，目录条目只包含 `id`、`title`、`file`、`language`，不携带 `playbackControl`；客户端从乐谱文件本身读取控制内容。
+文字谱统一使用 `"releases": "text"`。`catalog.json` 仍为 `version: 1`，目录保存游戏标识，播放控制从曲谱本体读取。
 
 ### 按小节变速 tempoMap
 
@@ -212,8 +231,6 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 不接受符号链接、可执行文件、脚本字段或谱面中的程序代码。正式乐谱直接放入 `scores/zh-CN/` 或 `scores/en-US/`，不能再建立子目录。
 
-`playbackControl` 是声明式数据，不是脚本字段；界面上的“由脚本控制”只是文案，机器人只校验数据，不执行乐谱内容。校验器和工作流的变更由维护者审核。`catalog.json` 仍为 `version: 1`，目录格式无需改变。
-
 ## 目录条目示例
 
 `catalog.json` 由 `python -I tools/build_catalog.py` 生成。假设提交的文件是 `scores/zh-CN/入门练习.qinscore`，对应的**单个条目**如下：
@@ -223,11 +240,12 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
   "id": "scores/zh-CN/入门练习.qinscore",
   "title": "入门练习 · 数字谱",
   "file": "scores/zh-CN/入门练习.qinscore",
-  "language": "zh-CN"
+  "language": "zh-CN",
+  "game": ["genshin"]
 }
 ```
 
-`id` 与 `file` 必须等于仓库相对路径，`title` 与乐谱内部标题完全一致，`language` 与目录对应。生成工具会维护完整列表和排序；不要用上面的单个条目覆盖整个目录文件。
+`id` 与 `file` 必须等于仓库相对路径，`title` 与乐谱内部标题完全一致，`language` 与目录对应。生成工具根据曲谱生成游戏标识数组和排序。
 
 <a id="source-notes"></a>
 
@@ -258,7 +276,7 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 
 所有值均使用普通单行字符串，不接受脚本字段、嵌套对象、重复键或控制字符。说明必须有同名对应乐谱，不能用任意 JSON 文件名代替。CI 会同时检查说明的 JSON 安全格式、文件模式和资源限制。
 
-**CI 不要求 `license`，也不验证它是否为 CC、许可是否有效或投稿人是否获得授权。** 如果作者自愿且有权使用 CC BY-SA 4.0，可以在 `license` 中注明名称与官方链接；不填该字段同样可以通过检查和自动合并。具体许可范围见[许可说明](../LICENSE.md)。
+许可说明见[项目许可](../LICENSE.md)。
 
 `build_catalog.py` 只生成乐谱目录。来源说明随 Git 提交，由 `validate_scores.py` 和 CI 校验，无需为说明文件生成目录条目。
 

@@ -30,6 +30,19 @@ class JsonAndScoreTests(unittest.TestCase):
         sample["settings"]["score"]["notation"] = "Numbers"
         self.assertEqual(sample, validate_score(encode(sample)))
 
+    def test_game_names_and_new_submission_fields(self):
+        from validate_scores import catalog_entry
+        sample = dict(score(), releases="text")
+        for name in ("原神", "yuanshen", "Genshin Impact", " Genshin lmpact ", ["GENSHIN", "YuanShen"]):
+            valid = validate_score(encode(dict(sample, game=name)), submission=True)
+            self.assertEqual(["genshin"], catalog_entry("scores/zh-CN/test.qinscore", valid)["game"])
+        for game in ("", None, 1, True, [], {}, "General", "通用", "genshin\n", ["sky", None], ["sky"] * 7):
+            with self.subTest(game=game), self.assertRaises(ValueError):
+                validate_score(encode(dict(sample, game=game)))
+        for value in (sample, dict(score(), game="genshin")):
+            with self.assertRaisesRegex(ValueError, "releases and game"):
+                validate_score(encode(value), submission=True)
+
     def test_unknown_executable_fields_are_rejected_at_every_level(self):
         for location in ((), ("settings",), ("settings", "score")):
             with self.subTest(location=location):
@@ -125,6 +138,19 @@ class RepositoryTests(unittest.TestCase):
             file.write_text("untrusted code", encoding="utf-8")
         result = validate_repository(self.commit(), self.base, root=self.root, workers=1)
         self.assertFalse(result["data_only"])
+
+    def test_changed_score_requires_games_and_exact_catalog(self):
+        sample = dict(score(), releases="text")
+        (self.root / self.path).write_bytes(encode(sample))
+        with self.assertRaisesRegex(ValueError, "releases and game"):
+            validate_repository(self.commit(), self.base, root=self.root, workers=1)
+        sample["game"] = ["光遇", "yuanshen"]
+        (self.root / self.path).write_bytes(encode(sample))
+        with self.assertRaisesRegex(ValueError, "Catalogue"):
+            validate_repository(self.commit(), self.base, root=self.root, workers=1)
+        self.catalog["scores"][0]["game"] = ["genshin", "sky"]
+        (self.root / "catalog.json").write_bytes(encode(self.catalog))
+        self.assertTrue(validate_repository(self.commit(), self.base, root=self.root, workers=1)["data_only"])
 
     def test_catalog_cannot_disguise_missing_duplicate_or_external_files(self):
         for entries in ([], self.catalog["scores"] * 2,

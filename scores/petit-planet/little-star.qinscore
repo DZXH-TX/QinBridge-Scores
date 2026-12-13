@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "小星星",
+  "sourceUrl": "",
+  "scoreText": "1/1/5/5/\n6/6/5/0/\n4/4/3/3/\n2/2/1/0/\n5/5/4/4/\n3/3/2/0/\n5/5/4/4/\n3/3/2/0/\n1/1/5/5/\n6/6/5/0/\n4/4/3/3/\n2/2/1/0/",
+  "settings": {
+    "rhythm": {
+      "bpm": 96,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

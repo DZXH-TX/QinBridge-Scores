@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "铃儿响叮当（文本谱）",
+  "sourceUrl": "",
+  "scoreText": "3/3/3/3/3/3/3/5/1/2/3/\n4/4/4/4/4/3/3/3/\n3/2/2/1/2/5/\n3/3/3/3/3/3/3/5/1/2/3/\n4/4/4/4/4/3/3/3/\n5/5/4/2/1/",
+  "settings": {
+    "rhythm": {
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

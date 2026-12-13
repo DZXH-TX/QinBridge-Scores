@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "欢乐颂",
+  "sourceUrl": "",
+  "scoreText": "3/3/4/5/\n5/4/3/2/\n1/1/2/3/\n3/0 2/2/0/\n3/3/4/5/\n5/4/3/2/\n1/1/2/3/\n2/0 1/1/0/\n2/2/3/1/\n2/3 4/3/1/\n2/3 4/3/2/\n1/2/5/0/\n3/3/4/5/\n5/4/3/2/\n1/1/2/3/\n2/0 1/1/0/",
+  "settings": {
+    "rhythm": {
+      "bpm": 108,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

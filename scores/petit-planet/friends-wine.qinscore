@@ -1,0 +1,117 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "朋友的酒",
+  "sourceUrl": "",
+  "scoreText": "2/6/2/4/2/1/1/6/5/4/1/5/1/3/2/1/2/\n2/6/2/4/2/1/1/6/5/4/1/4/1/3/2/1/2/\n1/1/1/1/1/2/3/2/2/2/1/2/2/2/2/1/2/3/1/1/1/1/1/\n1/1/1/1/1/2/3/2/2/2/1/2/3/5/6/6/6/6/6/3/6/5/\n3/6/6/7/6/5/3/3/3/2/3/5/2/1/2/2/1/2/2/1/2/3/3/2/3/\n3/6/6/7/6/5/3/3/3/2/3/5/2/1/2/2/1/2/2/3/2/1/1/1/1/",
+  "settings": {
+    "rhythm": {
+      "bpm": 128,
+      "beatsPerBar": 1,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  },
+  "playbackControl": {
+    "tempoMap": [
+      {
+        "atBar": 1,
+        "bpm": 64
+      },
+      {
+        "atBar": 3,
+        "bpm": 128
+      },
+      {
+        "atBar": 11,
+        "bpm": 64
+      },
+      {
+        "atBar": 13,
+        "bpm": 128
+      },
+      {
+        "atBar": 17,
+        "bpm": 64
+      },
+      {
+        "atBar": 20,
+        "bpm": 128
+      },
+      {
+        "atBar": 28,
+        "bpm": 64
+      },
+      {
+        "atBar": 30,
+        "bpm": 128
+      },
+      {
+        "atBar": 34,
+        "bpm": 64
+      },
+      {
+        "atBar": 35,
+        "bpm": 128
+      },
+      {
+        "atBar": 79,
+        "bpm": 64
+      },
+      {
+        "atBar": 82,
+        "bpm": 128
+      },
+      {
+        "atBar": 94,
+        "bpm": 64
+      },
+      {
+        "atBar": 95,
+        "bpm": 128
+      },
+      {
+        "atBar": 97,
+        "bpm": 64
+      },
+      {
+        "atBar": 98,
+        "bpm": 128
+      },
+      {
+        "atBar": 105,
+        "bpm": 64
+      },
+      {
+        "atBar": 107,
+        "bpm": 128
+      },
+      {
+        "atBar": 119,
+        "bpm": 64
+      },
+      {
+        "atBar": 120,
+        "bpm": 128
+      },
+      {
+        "atBar": 122,
+        "bpm": 64
+      },
+      {
+        "atBar": 123,
+        "bpm": 128
+      }
+    ]
+  }
+}

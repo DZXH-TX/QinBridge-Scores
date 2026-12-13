@@ -1,0 +1,25 @@
+{
+  "format": "qinbridge.score",
+  "releases": "text",
+  "game": [
+    "petit-planet"
+  ],
+  "language": "zh-CN",
+  "title": "雨爱",
+  "sourceUrl": "",
+  "scoreText": "3/2/1/2/3/3/2/1/2/3/\n3/3/3/3/3/3/6/3/2/3/2/1/3/\n1/2/3/4/3/4/5/3/",
+  "settings": {
+    "rhythm": {
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "unitsPerBeat": 4
+    },
+    "score": {
+      "notation": "Numbers",
+      "timing": "SlashBeats"
+    },
+    "gate": 0.85,
+    "minimumTriggerIntervalMilliseconds": 80
+  }
+}

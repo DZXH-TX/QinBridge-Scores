@@ -2,6 +2,7 @@
   "format": "qinbridge.score",
   "releases": "text",
   "game": ["genshin"],
+  "language": "zh-CN",
   "title": "入门练习 · 数字谱",
   "sourceUrl": "",
   "scoreText": "1 /2 /3 /4 /\n5 /6 /7 /+1 /\n[123] /(1+1) /0 /1 /",

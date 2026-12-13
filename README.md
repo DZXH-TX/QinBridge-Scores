@@ -10,7 +10,7 @@
 
 `.qinscore` · UTF-8 JSON · 中文 / English
 
-[中文乐谱](scores/zh-CN) · [English scores](scores/en-US) · [贡献指南](CONTRIBUTING.md) · [格式说明](docs/SCORE-FORMAT.md) · [许可说明](LICENSE.md)
+[多游戏](scores/General) · [原神](scores/genshin) · [星布谷地](scores/petit-planet) · [贡献指南](CONTRIBUTING.md) · [格式说明](docs/SCORE-FORMAT.md) · [许可说明](LICENSE.md)
 
 </div>
 
@@ -36,16 +36,16 @@
 
 文字谱可通过 `playbackControl` 接管播放设置。按小节变速支持渐慢、渐快与保持速度，见[变速示例](examples/text/tempo-map.qinscore)。新版安卓和 PC 客户端按内容读取过去的 v1、v2、v3 曲谱。
 
-| 中文曲库 | English library | 整库下载 |
+| 按游戏查找 | 完整目录 | 整库下载 |
 | --- | --- | --- |
-| [浏览中文乐谱](scores/zh-CN) | [Browse English scores](scores/en-US) | [下载仓库 ZIP](https://github.com/DZXH-TX/QinBridge-Scores/archive/refs/heads/main.zip) |
+| [浏览各游戏曲谱](scores) | [曲目索引](catalog.json) | [下载仓库 ZIP](https://github.com/DZXH-TX/QinBridge-Scores/archive/refs/heads/main.zip) |
 
 ZIP 解压后的乐谱位于 `scores/` 中。已下载的乐谱保留在本地，刷新在线目录不会覆盖你的本地编辑。
 
 <details>
 <summary>Download instructions in English</summary>
 
-Open **[English scores](scores/en-US)**, choose a `.qinscore` file, and click **Download raw file**. Import it from QinBridge's score-file page, or download directly from the online library in the app. Downloaded songs remain available offline.
+Open [scores](scores) and choose a game. [General](scores/General) contains scores for multiple games. The `language` field identifies English (`en-US`) and Chinese (`zh-CN`) versions. Download the raw `.qinscore` file and import it into QinBridge.
 
 Submit scores through **Pull Requests**. Report bugs, suggestions, or questions through **Issues**.
 
@@ -53,9 +53,9 @@ Submit scores through **Pull Requests**. Report bugs, suggestions, or questions 
 
 ## 中国大陆备用下载源
 
-GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文镜像](https://qinbridge-scores-cn.cn-nb1.rains3.com/catalog.json)。镜像仅包含 `scores/zh-CN/*.qinscore` 和重新生成的中文 `catalog.json`；英文曲谱、`.source.json` 随谱来源说明、溯源表、源码及其他文档均不上传。
+GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文镜像](https://qinbridge-scores-cn.cn-nb1.rains3.com/catalog.json)。镜像按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。
 
-工作流 [Sync mainland score mirror](https://github.com/DZXH-TX/QinBridge-Scores/actions/workflows/sync-mainland-mirror.yml) 在 `main` 的中文曲谱更新、自动合并流程成功完成后同步，也提供 `Run workflow` 手动入口。任务从最新 `main` 构建，经校验后先上传曲谱，再发布目录，最后逐一核对公开 HTTPS 下载内容。运行串行执行，已在目录中移除的歌曲不再出现在镜像目录里；任务不会自动删除桶内旧对象。
+工作流 [Sync mainland score mirror](https://github.com/DZXH-TX/QinBridge-Scores/actions/workflows/sync-mainland-mirror.yml) 在 `main` 的中文曲谱更新、自动合并流程成功完成后同步，也提供 `Run workflow` 手动入口。任务从最新 `main` 构建，经校验后先上传曲谱，再发布目录，最后逐一核对公开 HTTPS 下载内容。运行串行执行，已在目录中移除的歌曲不再出现在镜像目录里；旧语言目录中的历史曲谱在迁移验证后清理。
 
 维护者在仓库的 Actions Secrets 中配置此镜像桶的 `RAINYUN_MIRROR_ACCESS_KEY_ID` 与 `RAINYUN_MIRROR_SECRET_ACCESS_KEY`。密钥仅在上传步骤使用。镜像地址为 `https://qinbridge-scores-cn.cn-nb1.rains3.com/`，S3 端点为 `https://cn-nb1.rains3.com`。
 
@@ -76,13 +76,14 @@ GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文�
 
 | 路径 | 内容 |
 | --- | --- |
-| `scores/zh-CN/` 和 `scores/en-US/` | 正式曲谱与同名来源说明 |
+| `scores/<游戏标识>/` | 单游戏曲谱与同名来源说明 |
+| `scores/General/` | 支持多款游戏的曲谱与同名来源说明 |
 | `catalog.json` | 客户端使用的曲目索引，由曲谱文件生成 |
 | `examples/text/` 和 `examples/midi/` | 格式示例，供下载练习 |
 | `docs/` 和 `authorizations/` | 格式说明、溯源记录及授权凭证 |
 | `tools/` 和 `.github/workflows/` | 校验、索引生成和镜像同步 |
 
-客户端按 `game` 选择适用曲谱。一首曲子可以支持多个游戏，详见[游戏标识和示例](docs/SCORE-FORMAT.md#适用游戏)。
+客户端读取 `game` 和 `language` 筛选曲谱，再使用目录的 `file` 路径下载。星布谷地的 23 份七音谱可从在线曲库获取，下载后可离线使用。详见[游戏标识和示例](docs/SCORE-FORMAT.md#适用游戏)。
 
 ## 问题与建议
 

@@ -2,6 +2,7 @@
   "format": "qinbridge.score",
   "releases": "midi",
   "game": ["genshin"],
+  "language": "zh-CN",
   "title": "MIDI protocol test",
   "sourceUrl": "",
   "scoreText": "",

@@ -13,6 +13,7 @@
   "format": "qinbridge.score",
   "releases": "text",
   "game": ["genshin"],
+  "language": "zh-CN",
   "title": "入门练习 · 数字谱",
   "sourceUrl": "",
   "scoreText": "1 /2 /3 /4 /\n5 /6 /7 /+1 /\n[123] /(1+1) /0 /1 /",
@@ -45,7 +46,8 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 | `format` | 是 | 固定为 `"qinbridge.score"` |
 | `releases` | 投稿必填 | 文字谱填 `"text"`，MIDI 谱填 `"midi"` |
 | `game` | 投稿必填 | 适用游戏，单个名称或非空数组，见下表 |
-| `title` | 是 | 非空曲名，最多 256 个字符；语言与投稿目录对应 |
+| `language` | 投稿必填 | 中文填 `"zh-CN"`，英文填 `"en-US"` |
+| `title` | 是 | 非空曲名，最多 256 个字符，使用作品对应语言 |
 | `sourceUrl` | 否 | 来源 HTTP(S) 地址，或空字符串；最多 2048 个字符 |
 | `scoreText` | 是 | 文字谱使用非空谱面文本。MIDI 曲谱导出为空字符串，音符读取自 `midi` |
 | `settings` | 是 | 演奏设置对象，推荐完整保留软件导出的值；也是可编辑设置的初始值与未接管字段的基线，必须自身有效 |
@@ -229,29 +231,31 @@ JSON 字符串中的 `\n` 表示换行。字段名区分大小写；数值不加
 | `catalog.json` | 最多 1 MiB |
 | 正式曲库 | 最多 2000 份乐谱；乐谱、目录与随谱来源说明合计最多 64 MiB |
 
-不接受符号链接、可执行文件、脚本字段或谱面中的程序代码。正式乐谱直接放入 `scores/zh-CN/` 或 `scores/en-US/`，不能再建立子目录。
+曲谱按去重后的游戏标识归档。单游戏直接放在 `scores/<游戏标识>/` 下，多游戏放在 `scores/General/` 下。大小写须与标识表一致。语言取自乐谱顶层的 `language`。同一目录中不同语言的版本使用不同文件名。每份来源说明与对应曲谱同目录、同名并追加 `.source.json`。
+
+曲谱和说明文件必须是普通文件，目录中不接受嵌套子目录、符号链接或可执行脚本。
 
 ## 目录条目示例
 
-`catalog.json` 由 `python -I tools/build_catalog.py` 生成。假设提交的文件是 `scores/zh-CN/入门练习.qinscore`，对应的**单个条目**如下：
+`catalog.json` 由 `python -I tools/build_catalog.py` 生成。假设提交的文件是 `scores/genshin/入门练习.qinscore`，对应的**单个条目**如下：
 
 ```json
 {
-  "id": "scores/zh-CN/入门练习.qinscore",
+  "id": "scores/genshin/入门练习.qinscore",
   "title": "入门练习 · 数字谱",
-  "file": "scores/zh-CN/入门练习.qinscore",
+  "file": "scores/genshin/入门练习.qinscore",
   "language": "zh-CN",
   "game": ["genshin"]
 }
 ```
 
-`id` 与 `file` 必须等于仓库相对路径，`title` 与乐谱内部标题完全一致，`language` 与目录对应。生成工具根据曲谱生成游戏标识数组和排序。
+`id` 与 `file` 必须等于仓库相对路径，`title` 与乐谱内部标题完全一致，`language` 和 `game` 从曲谱读取。生成工具根据曲谱生成游戏标识数组和排序。
 
 <a id="source-notes"></a>
 
 ## 可选的来源与署名说明
 
-对 `scores/zh-CN/曲名.qinscore`，可添加同目录的 `曲名.qinscore.source.json`。这是 Git 仓库中的配套资料，不改变 `.qinscore` 格式，不进入在线曲库目录，也不要求客户端读取。
+对 `scores/genshin/曲名.qinscore`，可添加同目录的 `曲名.qinscore.source.json`。这是 Git 仓库中的配套资料，不改变 `.qinscore` 格式，不进入在线曲库目录，也不要求客户端读取。
 
 ```json
 {

@@ -23,20 +23,20 @@
 
 | 仓库乐谱（中文 / 英文） | 谱面 / 视频发布者 | 来源 | 比较结果 |
 | --- | --- | --- | --- |
-| [奥黛塔堆雪人 · 沃](../scores/zh-CN/%E5%A5%A5%E9%BB%9B%E5%A1%94%E5%A0%86%E9%9B%AA%E4%BA%BA%20%C2%B7%20%E6%B2%83.qinscore) / [EN](../scores/en-US/Odette%20Builds%20a%20Snowman%20%C2%B7%20Wo.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/video/BV11Rhs6hESo/) | 作者置顶评论 18 行；去空白后 166 字符全等 |
-| [寄明月](../scores/zh-CN/%E5%AF%84%E6%98%8E%E6%9C%88.qinscore) / [EN](../scores/en-US/To%20the%20Bright%20Moon.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/846763505499504663) | 113 行；去空白后 2742 字符全等 |
-| [歌唱祖国](../scores/zh-CN/%E6%AD%8C%E5%94%B1%E7%A5%96%E5%9B%BD.qinscore) / [EN](../scores/en-US/Ode%20to%20the%20Motherland.qinscore) | 是星璃啦 | [原始发布页](https://www.bilibili.com/opus/1033846452640546818) | 63 行；去空白后 1937 字符全等 |
-| [浮光](../scores/zh-CN/%E6%B5%AE%E5%85%89.qinscore) / [EN](../scores/en-US/Fleeting%20Light.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/video/BV1S1421f7K5/) | 作者四条回复共 66 行；1990 个非空白字符全等 |
-| [生命线](../scores/zh-CN/%E7%94%9F%E5%91%BD%E7%BA%BF.qinscore) / [EN](../scores/en-US/Lifeline.qinscore) | 是星璃啦 | [原始发布页](https://www.bilibili.com/opus/814527538234654722) | 76 行；去空白后 2012 字符全等 |
-| [精卫](../scores/zh-CN/%E7%B2%BE%E5%8D%AB.qinscore) / [EN](../scores/en-US/Jingwei.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/video/BV1Lm4y127zY/) | 作者五页回复共 80 行；去空白后 2634 字符全等 |
-| [红色高跟鞋](../scores/zh-CN/%E7%BA%A2%E8%89%B2%E9%AB%98%E8%B7%9F%E9%9E%8B.qinscore) / [EN](../scores/en-US/Red%20High%20Heels.qinscore) | 是星璃啦 | [原始发布页](https://www.bilibili.com/opus/977139587096772613) | 74 行中 73 行全等；1 行少一对方括号 |
-| [美人鱼 · 沃](../scores/zh-CN/%E7%BE%8E%E4%BA%BA%E9%B1%BC%20%C2%B7%20%E6%B2%83.qinscore) / [EN](../scores/en-US/The%20Little%20Mermaid%20%C2%B7%20Wo.qinscore) | 长野原烟花小店（视频发布者） | [维护者提供的视频](https://www.bilibili.com/video/BV1w5aP6wEDY/) | 导入来源已确认；全文比对未完成 |
-| [让风告诉你](../scores/zh-CN/%E8%AE%A9%E9%A3%8E%E5%91%8A%E8%AF%89%E4%BD%A0.qinscore) / [EN](../scores/en-US/Let%20the%20Wind%20Tell%20You.qinscore) | 烁点 | [原始发布页](https://www.bilibili.com/video/BV1F34117745/) | 简介与两条作者评论共 108 行；2699 个非空白字符全等 |
-| [赤伶](../scores/zh-CN/%E8%B5%A4%E4%BC%B6.qinscore) / [EN](../scores/en-US/The%20Crimson%20Actor.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/840114806163767316) | 69 行；去空白后 1877 字符全等 |
-| [起风了](../scores/zh-CN/%E8%B5%B7%E9%A3%8E%E4%BA%86.qinscore) / [EN](../scores/en-US/The%20Wind%20Rises.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/834815576477007892) | 依原文展开反复段后，1460 个非空白字符全等 |
-| [超时空辉夜姬 · 星海降临](../scores/zh-CN/%E8%B6%85%E6%97%B6%E7%A9%BA%E8%BE%89%E5%A4%9C%E5%A7%AC%20%C2%B7%20%E6%98%9F%E6%B5%B7%E9%99%8D%E4%B8%B4.qinscore) / [EN](../scores/en-US/Super%20Dimension%20Princess%20Kaguya%20%C2%B7%20Descent%20of%20the%20Starry%20Sea.qinscore) | 我是七四九 | [原始发布页](https://www.bilibili.com/opus/1171475303793426439) | 105 行中 103 行全等；2 行各补一个左括号 |
-| [银月之庭 · 新月的摇篮曲](../scores/zh-CN/%E9%93%B6%E6%9C%88%E4%B9%8B%E5%BA%AD%20%C2%B7%20%E6%96%B0%E6%9C%88%E7%9A%84%E6%91%87%E7%AF%AE%E6%9B%B2.qinscore) / [EN](../scores/en-US/Court%20of%20the%20Silver%20Moon%20%C2%B7%20Lullaby%20of%20the%20New%20Moon.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/1120664161368408069) | 43 行；去空白后 818 字符全等 |
-| [鸳鸯戏](../scores/zh-CN/%E9%B8%B3%E9%B8%AF%E6%88%8F.qinscore) / [EN](../scores/en-US/Mandarin%20Ducks%27%20Play.qinscore) | 解梦铃 | [维护者提供的视频](https://www.bilibili.com/video/BV1p44y1F7J8/) | 导入来源已确认；全文比对未完成 |
+| [奥黛塔堆雪人 · 沃](../scores/genshin/%E5%A5%A5%E9%BB%9B%E5%A1%94%E5%A0%86%E9%9B%AA%E4%BA%BA%20%C2%B7%20%E6%B2%83.qinscore) / [EN](../scores/genshin/Odette%20Builds%20a%20Snowman%20%C2%B7%20Wo.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/video/BV11Rhs6hESo/) | 作者置顶评论 18 行；去空白后 166 字符全等 |
+| [寄明月](../scores/General/%E5%AF%84%E6%98%8E%E6%9C%88.qinscore) / [EN](../scores/General/To%20the%20Bright%20Moon.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/846763505499504663) | 113 行；去空白后 2742 字符全等 |
+| [歌唱祖国](../scores/General/%E6%AD%8C%E5%94%B1%E7%A5%96%E5%9B%BD.qinscore) / [EN](../scores/General/Ode%20to%20the%20Motherland.qinscore) | 是星璃啦 | [原始发布页](https://www.bilibili.com/opus/1033846452640546818) | 63 行；去空白后 1937 字符全等 |
+| [浮光](../scores/General/%E6%B5%AE%E5%85%89.qinscore) / [EN](../scores/General/Fleeting%20Light.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/video/BV1S1421f7K5/) | 作者四条回复共 66 行；1990 个非空白字符全等 |
+| [生命线](../scores/General/%E7%94%9F%E5%91%BD%E7%BA%BF.qinscore) / [EN](../scores/General/Lifeline.qinscore) | 是星璃啦 | [原始发布页](https://www.bilibili.com/opus/814527538234654722) | 76 行；去空白后 2012 字符全等 |
+| [精卫](../scores/genshin/%E7%B2%BE%E5%8D%AB.qinscore) / [EN](../scores/genshin/Jingwei.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/video/BV1Lm4y127zY/) | 作者五页回复共 80 行；去空白后 2634 字符全等 |
+| [红色高跟鞋](../scores/General/%E7%BA%A2%E8%89%B2%E9%AB%98%E8%B7%9F%E9%9E%8B.qinscore) / [EN](../scores/General/Red%20High%20Heels.qinscore) | 是星璃啦 | [原始发布页](https://www.bilibili.com/opus/977139587096772613) | 74 行中 73 行全等；1 行少一对方括号 |
+| [美人鱼 · 沃](../scores/genshin/%E7%BE%8E%E4%BA%BA%E9%B1%BC%20%C2%B7%20%E6%B2%83.qinscore) / [EN](../scores/genshin/The%20Little%20Mermaid%20%C2%B7%20Wo.qinscore) | 长野原烟花小店（视频发布者） | [维护者提供的视频](https://www.bilibili.com/video/BV1w5aP6wEDY/) | 导入来源已确认；全文比对未完成 |
+| [让风告诉你](../scores/General/%E8%AE%A9%E9%A3%8E%E5%91%8A%E8%AF%89%E4%BD%A0.qinscore) / [EN](../scores/General/Let%20the%20Wind%20Tell%20You.qinscore) | 烁点 | [原始发布页](https://www.bilibili.com/video/BV1F34117745/) | 简介与两条作者评论共 108 行；2699 个非空白字符全等 |
+| [赤伶](../scores/General/%E8%B5%A4%E4%BC%B6.qinscore) / [EN](../scores/General/The%20Crimson%20Actor.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/840114806163767316) | 69 行；去空白后 1877 字符全等 |
+| [起风了](../scores/General/%E8%B5%B7%E9%A3%8E%E4%BA%86.qinscore) / [EN](../scores/General/The%20Wind%20Rises.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/834815576477007892) | 依原文展开反复段后，1460 个非空白字符全等 |
+| [超时空辉夜姬 · 星海降临](../scores/genshin/%E8%B6%85%E6%97%B6%E7%A9%BA%E8%BE%89%E5%A4%9C%E5%A7%AC%20%C2%B7%20%E6%98%9F%E6%B5%B7%E9%99%8D%E4%B8%B4.qinscore) / [EN](../scores/genshin/Super%20Dimension%20Princess%20Kaguya%20%C2%B7%20Descent%20of%20the%20Starry%20Sea.qinscore) | 我是七四九 | [原始发布页](https://www.bilibili.com/opus/1171475303793426439) | 105 行中 103 行全等；2 行各补一个左括号 |
+| [银月之庭 · 新月的摇篮曲](../scores/genshin/%E9%93%B6%E6%9C%88%E4%B9%8B%E5%BA%AD%20%C2%B7%20%E6%96%B0%E6%9C%88%E7%9A%84%E6%91%87%E7%AF%AE%E6%9B%B2.qinscore) / [EN](../scores/genshin/Court%20of%20the%20Silver%20Moon%20%C2%B7%20Lullaby%20of%20the%20New%20Moon.qinscore) | 指尖灬旋律丿 | [原始发布页](https://www.bilibili.com/opus/1120664161368408069) | 43 行；去空白后 818 字符全等 |
+| [鸳鸯戏](../scores/General/%E9%B8%B3%E9%B8%AF%E6%88%8F.qinscore) / [EN](../scores/General/Mandarin%20Ducks%27%20Play.qinscore) | 解梦铃 | [维护者提供的视频](https://www.bilibili.com/video/BV1p44y1F7J8/) | 导入来源已确认；全文比对未完成 |
 
 ## 匹配证据与版本差异
 

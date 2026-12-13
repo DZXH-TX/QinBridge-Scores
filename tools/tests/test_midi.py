@@ -117,9 +117,9 @@ class MidiTests(unittest.TestCase):
             validate_score(encode(value))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            path = root / "scores/en-US/midi.qinscore"
+            path = root / "scores/petit-planet/midi.qinscore"
             path.parent.mkdir(parents=True)
-            path.write_bytes(encode(sample()))
+            path.write_bytes(encode(dict(sample(), language="en-US", game="petit-planet")))
             with patch.object(build_catalog, "ROOT", root):
                 build_catalog.main()
             catalog = json.loads((root / "catalog.json").read_text())

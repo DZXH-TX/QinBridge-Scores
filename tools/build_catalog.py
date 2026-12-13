@@ -17,7 +17,7 @@ def main():
             raw = stream.read(SCORE_BYTES + 1)
         total += len(raw)
         require(total <= TOTAL_BYTES and len(entries) < MAX_SCORES, "Catalogue exceeds resource limits")
-        score = validate_score(raw)
+        score = validate_score(raw, submission=True)
         entries.append(catalog_entry(relative, score))
     output = (json.dumps({"format": "qinbridge.catalog", "version": 1, "scores": entries}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     require(len(output) <= CATALOG_BYTES and total + len(output) <= TOTAL_BYTES, "Catalogue exceeds byte limit")

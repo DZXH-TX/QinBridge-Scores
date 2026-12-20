@@ -13,11 +13,12 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORE_BYTES = 4 * 1024 * 1024
-CATALOG_BYTES = 1024 * 1024
+CATALOG_BYTES = 8 * 1024 * 1024
 SOURCE_BYTES = 64 * 1024
 SOURCE_SUFFIX = ".source.json"
-MAX_SCORES = 2000
-TOTAL_BYTES = 160 * 1024 * 1024
+MAX_SCORES = 10_000
+MAX_REPOSITORY_FILES = 2 * MAX_SCORES + 1_000  # Scores, optional source notes and repository files.
+TOTAL_BYTES = 800 * 1024 * 1024
 KEYS = "ZXCVBNMASDFGHJQWERTYU"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 HEADER = re.compile(r"BPM\s*[:=]\s*(\d+(?:\.\d+)?)\s*(?:(\d+)\s*/\s*(\d+)\s*拍?)?\s*", re.I)
@@ -418,7 +419,7 @@ def tree(ref, root=ROOT):
         metadata, path = record.split(b"\t", 1)
         mode, kind, oid, size = metadata.split()
         entries[path.decode("utf-8", errors="strict")] = (mode.decode(), kind.decode(), oid.decode(), int(size) if size != b"-" else -1)
-    require(len(entries) <= 5000, "Repository file count exceeds limit")
+    require(len(entries) <= MAX_REPOSITORY_FILES, "Repository file count exceeds limit")
     return entries
 
 
@@ -440,7 +441,7 @@ def validate_repository(ref, base=None, root=ROOT, workers=4):
     require("catalog.json" in entries, "Missing catalog.json")
     data_paths = sorted(path for path in entries if path.startswith("scores/") and path != "scores/.gitkeep")
     sources = [path for path in data_paths if path.endswith(SOURCE_SUFFIX)]
-    scores = [path for path in data_paths if not path.endswith(SOURCE_SUFFIX)]
+    scores = {path for path in data_paths if not path.endswith(SOURCE_SUFFIX)}
     require(len(scores) <= MAX_SCORES, "Too many scores")
     for path in sources:
         require(path.removesuffix(SOURCE_SUFFIX) in scores, "Source note must accompany an existing score")

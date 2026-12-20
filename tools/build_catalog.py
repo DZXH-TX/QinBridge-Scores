@@ -10,7 +10,7 @@ from validate_scores import ROOT, SCORE_BYTES, CATALOG_BYTES, MAX_SCORES, TOTAL_
 def main():
     entries = []
     total = 0
-    for path in sorted((ROOT / "scores").rglob("*.qinscore")):
+    for path in sorted((ROOT / "scores").rglob("*.qinscore"), key=lambda p: p.relative_to(ROOT).as_posix()):
         relative = path.relative_to(ROOT).as_posix()
         require(not any(part.is_symlink() for part in [path, *path.parents] if part != ROOT), "Symlinks are not allowed")
         with path.open("rb") as stream:

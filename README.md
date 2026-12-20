@@ -55,7 +55,9 @@ Submit scores through **Pull Requests**. Report bugs, suggestions, or questions 
 
 GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文镜像](https://qinbridge-scores-cn.cn-nb1.rains3.com/catalog.json)。镜像按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。
 
-工作流 [Sync mainland score mirror](https://github.com/DZXH-TX/QinBridge-Scores/actions/workflows/sync-mainland-mirror.yml) 在 `main` 的中文曲谱更新、自动合并流程成功完成后同步，也提供 `Run workflow` 手动入口。任务从最新 `main` 构建，经校验后先上传曲谱，再发布目录，最后逐一核对公开 HTTPS 下载内容。运行串行执行，已在目录中移除的歌曲不再出现在镜像目录里；旧语言目录中的历史曲谱在迁移验证后清理。
+工作流 [Sync mainland score mirror](https://github.com/DZXH-TX/QinBridge-Scores/actions/workflows/sync-mainland-mirror.yml) 在 `main` 更新曲谱、同步工具或自动合并曲谱后运行，也提供 `Run workflow` 手动入口。每次从最新 `main` 生成中文目录，经公开 HTTPS 连接逐份比对目录和曲谱。最多并发下载 16 份，遇到暂时性网络错误会重试两次。
+
+内容一致时跳过上传。发现缺失或内容不同的文件时，先上传有变化的曲谱，再发布有变化的目录，最后重新核对全部公开文件。移出目录的歌曲不再列出，同步过程不会删除远端文件。同一时间只执行一个同步任务，单次限时 60 分钟。
 
 维护者在仓库的 Actions Secrets 中配置此镜像桶的 `RAINYUN_MIRROR_ACCESS_KEY_ID` 与 `RAINYUN_MIRROR_SECRET_ACCESS_KEY`。密钥仅在上传步骤使用。镜像地址为 `https://qinbridge-scores-cn.cn-nb1.rains3.com/`，S3 端点为 `https://cn-nb1.rains3.com`。
 

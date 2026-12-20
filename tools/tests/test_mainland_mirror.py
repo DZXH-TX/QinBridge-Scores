@@ -1,11 +1,15 @@
+from io import BytesIO
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build_mainland_mirror import build
+import build_mainland_mirror as mirror
+from build_mainland_mirror import build, verify
 
 
 def sample(title, language="zh-CN"):
@@ -15,6 +19,83 @@ def sample(title, language="zh-CN"):
 
 
 class MainlandMirrorTests(unittest.TestCase):
+    def test_incremental_upload_and_strict_verification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "scores/sky"
+            folder.mkdir(parents=True)
+            for name in ("A", "Z", "b", "中文 #1"):
+                (folder / (name + ".qinscore")).write_bytes(sample(name).replace(b"yuanshen", b"sky"))
+            output, changes = root / "payload", root / "changes"
+            self.assertEqual(4, build(root, output))
+            entries = json.loads((output / "catalog.json").read_bytes())["scores"]
+            paths = ["catalog.json"] + [e["file"] for e in entries]
+            self.assertEqual(sorted(paths), paths)
+            url = "https://example.com/root/"
+            remote = {"/root/" + quote(path): (output / path).read_bytes() for path in paths}
+            requests = []
+
+            class Connection:
+                def __init__(self, host, port, timeout):
+                    self.closed = False
+
+                def request(self, method, path, headers):
+                    self.path = path
+                    requests.append(path)
+
+                def getresponse(self):
+                    result = BytesIO(remote.get(self.path, b""))
+                    result.status = 200 if self.path in remote else 404
+                    result.isclosed = lambda: True
+                    return result
+
+                def close(self):
+                    self.closed = True
+
+            with patch.object(mirror, "HTTPSConnection", side_effect=Connection) as connections, patch.object(mirror, "WORKERS", 2):
+                self.assertEqual(4, verify(output, url, stage_changes=changes))
+                self.assertFalse(changes.exists())
+                self.assertCountEqual(remote, requests)
+                self.assertEqual(2, connections.call_count)
+                missing, edited = paths[1:3]
+                remote.pop("/root/" + missing)
+                remote["/root/" + edited] = b"x" * (output / edited).stat().st_size
+                remote["/root/catalog.json"] = b"stale"
+                verify(output, url, stage_changes=changes)
+                self.assertEqual({"catalog.json", missing, edited},
+                                 {p.relative_to(changes).as_posix() for p in changes.rglob("*") if p.is_file()})
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    verify(output, url)
+                for p in ("catalog.json", missing, edited):
+                    remote["/root/" + p] = (changes / p).read_bytes()
+                self.assertEqual(4, verify(output, url))
+                with self.assertRaisesRegex(ValueError, "fresh"):
+                    verify(output, url, stage_changes=changes)
+
+    def test_transient_retries_are_bounded_and_errors_never_stage_uploads(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(mirror, "HTTPSConnection") as factory, patch.object(mirror.time, "sleep") as sleep:
+            output, changes = Path(tmp) / "payload", Path(tmp) / "changes"
+            build(Path(tmp), output)
+            url = "https://example.com/"
+            connection = factory.return_value
+            response = connection.getresponse.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = (output / "catalog.json").read_bytes()
+            connection.request.side_effect = [TimeoutError(), ConnectionResetError(), None]
+            self.assertEqual(0, verify(output, url))
+            self.assertEqual(2, sleep.call_count)
+            connection.request.side_effect = None
+            for status, attempts in ((503, 3), (429, 3), (403, 1), (302, 1)):
+                connection.request.reset_mock()
+                response.status = status
+                with self.assertRaises((OSError, ValueError)):
+                    verify(output, url, stage_changes=changes)
+                self.assertEqual(attempts, connection.request.call_count)
+                self.assertFalse(changes.exists())
+            for bad in ("http://example.com/", "https://a@example.com/", "https://example.com/?query"):
+                with self.assertRaisesRegex(ValueError, "HTTPS"):
+                    verify(output, bad)
+
     def test_only_chinese_scores_and_generated_catalog_are_published(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "repository"

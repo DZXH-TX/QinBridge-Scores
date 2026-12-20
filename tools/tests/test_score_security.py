@@ -11,6 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from validate_scores import SCORE_BYTES, SOURCE_BYTES, strict_json, validate_repository, validate_score, validate_source_note
 import score_automation
+import validate_scores as validator
 
 
 def score():
@@ -20,6 +21,41 @@ def score():
 
 def encode(value):
     return json.dumps(value, ensure_ascii=False).encode("utf-8")
+
+
+class LibraryCapacityTests(unittest.TestCase):
+    def test_ten_thousand_scores_and_source_notes_fit_but_one_more_score_does_not(self):
+        raw = encode(dict(score(), game="sky", releases="text", language="zh-CN"))
+        item = validator.validate_score(raw, submission=True)
+        entries = [validator.catalog_entry(f"scores/sky/{i:05}.qinscore", item) for i in range(10_000)]
+        catalog = encode({"format": "qinbridge.catalog", "version": 1, "scores": entries})
+        self.assertGreater(len(catalog), 1024 * 1024)
+        self.assertEqual(8 * 1024 * 1024, validator.CATALOG_BYTES)
+        self.assertEqual(800 * 1024 * 1024, validator.TOTAL_BYTES)
+        blobs = {"a" * 40: catalog, "b" * 40: raw, "c" * 40: b"{}"}
+
+        def record(path, oid):
+            return f"100644 blob {oid} {len(blobs[oid])}\t{path}\0".encode()
+
+        records = [record("catalog.json", "a" * 40)]
+        for entry in entries:
+            records.append(record(entry["file"], "b" * 40))
+            records.append(record(entry["file"] + ".source.json", "c" * 40))
+
+        def git(*args, root):
+            if args[0] == "ls-tree":
+                return b"".join(records)
+            return blobs[args[2]]
+
+        with patch.object(validator, "git", git):
+            result = validate_repository("d" * 40, workers=1)
+            self.assertEqual((10_000, 10_000), (result["scores"], result["source_notes"]))
+            records.append(record("scores/sky/10000.qinscore", "b" * 40))
+            with self.assertRaisesRegex(ValueError, "Too many scores"):
+                validate_repository("d" * 40, workers=1)
+            records.extend(record(f"docs/{i}.md", "c" * 40) for i in range(1000))
+            with self.assertRaisesRegex(ValueError, "file count"):
+                validate_repository("d" * 40, workers=1)
 
 
 class JsonAndScoreTests(unittest.TestCase):

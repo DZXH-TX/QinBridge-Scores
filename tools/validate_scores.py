@@ -17,7 +17,7 @@ CATALOG_BYTES = 1024 * 1024
 SOURCE_BYTES = 64 * 1024
 SOURCE_SUFFIX = ".source.json"
 MAX_SCORES = 2000
-TOTAL_BYTES = 64 * 1024 * 1024
+TOTAL_BYTES = 160 * 1024 * 1024
 KEYS = "ZXCVBNMASDFGHJQWERTYU"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 HEADER = re.compile(r"BPM\s*[:=]\s*(\d+(?:\.\d+)?)\s*(?:(\d+)\s*/\s*(\d+)\s*拍?)?\s*", re.I)

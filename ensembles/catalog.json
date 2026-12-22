@@ -1,0 +1,26 @@
+{
+  "format": "qinbridge.ensembles",
+  "version": 1,
+  "scores": [
+    {
+      "title": "雨檐与远钟",
+      "games": [
+        "genshin",
+        "petit-planet",
+        "delta-force"
+      ],
+      "parts": 2,
+      "kind": "midi",
+      "sha256": "293de722e54d99817ef3db262005794dbcbcf6015c0f5873ebca0b305ee499ab"
+    },
+    {
+      "title": "三盏灯的河岸",
+      "games": [
+        "genshin"
+      ],
+      "parts": 3,
+      "kind": "json",
+      "sha256": "79a306842dbe50025d6607525d717794a665b1da260e57f31819d3c6402a32c1"
+    }
+  ]
+}

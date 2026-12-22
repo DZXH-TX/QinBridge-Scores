@@ -455,6 +455,11 @@ def validate_repository(ref, base=None, root=ROOT, workers=4):
         require(0 <= size <= maximum, "File exceeds byte limit")
         total += size
     require(total <= TOTAL_BYTES, "Catalogue exceeds total byte budget")
+    if any(path.startswith("ensembles/") for path in entries):
+        # Use only the trusted validator beside this file, never candidate code.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from build_ensembles import validate_snapshot
+        total += validate_snapshot(entries, lambda oid: git("cat-file", "blob", oid, root=root), TOTAL_BYTES - total)
     catalog = strict_json(git("cat-file", "blob", entries["catalog.json"][2], root=root), CATALOG_BYTES)
     shape(catalog, ("format", "version", "scores"), ("format", "version", "scores"))
     require(catalog["format"] == "qinbridge.catalog" and type(catalog["version"]) is int and catalog["version"] == 1, "Unsupported catalogue format/version")

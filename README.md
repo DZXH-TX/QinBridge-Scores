@@ -10,13 +10,19 @@
 
 `.qinscore` · UTF-8 JSON · 中文 / English
 
-[多游戏](scores/General) · [原神](scores/genshin) · [星布谷地](scores/petit-planet) · [贡献指南](CONTRIBUTING.md) · [格式说明](docs/SCORE-FORMAT.md) · [许可说明](LICENSE.md)
+[多游戏](scores/General) · [原神](scores/genshin) · [星布谷地](scores/petit-planet) · [合奏曲库](ensembles) · [贡献指南](CONTRIBUTING.md) · [格式说明](docs/SCORE-FORMAT.md) · [许可说明](LICENSE.md)
 
 </div>
 
 ---
 
 琴桥的独立乐谱仓库。每份曲谱保存曲名、适用游戏、谱面与演奏设置。文字谱和 MIDI 谱分别使用 `"releases": "text"` 和 `"releases": "midi"`。更新曲库无需重新安装软件；下载到本地后，也可以离线使用。
+
+## 多人合奏
+
+在琴桥「合奏演奏」中，由主机选游戏和曲目，各端按同一份编排下载自己的演奏素材。第一次尝试可以选双人 MIDI《雨檐与远钟》。三人 JSON《三盏灯的河岸》演示各声部错开进场、独立变速和中途换乐器。
+
+[合奏曲目索引](ensembles/catalog.json) · [分段编排与投稿说明](docs/ENSEMBLES.md) · [合奏备用索引](https://qinbridge-scores-cn.cn-nb1.rains3.com/ensembles/catalog.json)
 
 ## 参与琴桥
 
@@ -53,7 +59,7 @@ Submit scores through **Pull Requests**. Report bugs, suggestions, or questions 
 
 ## 中国大陆备用下载源
 
-GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文镜像](https://qinbridge-scores-cn.cn-nb1.rains3.com/catalog.json)。镜像按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。
+GitHub 是主下载源。中国大陆无法直连时，可使用 [雨云中文镜像](https://qinbridge-scores-cn.cn-nb1.rains3.com/catalog.json)。单人曲库按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。合奏曲库使用独立的 `ensembles/` 目录，镜像保留原始文件内容和文件名。
 
 工作流 [Sync mainland score mirror](https://github.com/DZXH-TX/QinBridge-Scores/actions/workflows/sync-mainland-mirror.yml) 在 `main` 更新曲谱、同步工具或自动合并曲谱后运行，也提供 `Run workflow` 手动入口。每次从最新 `main` 生成中文目录，经公开 HTTPS 连接逐份比对目录和曲谱。最多并发下载 16 份，遇到暂时性网络错误会重试两次。
 

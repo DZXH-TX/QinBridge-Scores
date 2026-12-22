@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'scores/*/*.qinscore'
+      - 'ensembles/*'
+      - 'tools/build_ensembles.py'
+      - 'tools/tests/test_ensembles.py'
       - 'tools/build_mainland_mirror.py'
       - 'tools/validate_scores.py'
       - 'tools/tests/test_mainland_mirror.py'
@@ -38,7 +41,7 @@ jobs:
           repository: DZXH-TX/QinBridge-Scores
           ref: main
           persist-credentials: false
-      - name: Test and prepare the Chinese-only payload
+      - name: Test and prepare the Chinese solo and ensemble payload
         run: |
           python3 -I -m unittest discover -s tools/tests -v
           python3 -I tools/build_mainland_mirror.py --output "$RUNNER_TEMP/qinbridge-mirror"
@@ -47,7 +50,7 @@ jobs:
         run: |
           python3 -I tools/build_mainland_mirror.py --output "$RUNNER_TEMP/qinbridge-mirror" --verify-url "$MIRROR_URL" --stage-changes "$RUNNER_TEMP/changes"
           if [ -d "$RUNNER_TEMP/changes" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Upload changed Chinese scores, then publish their catalog
+      - name: Upload changed scores and ensemble objects before their catalogs
         if: steps.compare.outputs.changed == 'true'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.RAINYUN_MIRROR_ACCESS_KEY_ID }}
@@ -61,6 +64,13 @@ jobs:
           if [ -d "$RUNNER_TEMP/changes/scores" ]; then
             aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/scores/" s3://qinbridge-scores-cn/scores/ --recursive --exclude '*' --include '*.qinscore' --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
           fi
+          if [ -d "$RUNNER_TEMP/changes/ensembles" ]; then
+            aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/ensembles/" s3://qinbridge-scores-cn/ensembles/ --recursive --exclude '*' --include '*.mid' --content-type 'audio/midi' --cache-control 'public, max-age=31536000, immutable' --only-show-errors
+            aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/ensembles/" s3://qinbridge-scores-cn/ensembles/ --recursive --exclude '*' --include '*.json' --exclude 'catalog.json' --content-type 'application/json; charset=utf-8' --cache-control 'public, max-age=31536000, immutable' --only-show-errors
+            if [ -f "$RUNNER_TEMP/changes/ensembles/catalog.json" ]; then
+              aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/ensembles/catalog.json" s3://qinbridge-scores-cn/ensembles/catalog.json --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
+            fi
+          fi
           if [ -f "$RUNNER_TEMP/changes/catalog.json" ]; then
             aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/catalog.json" s3://qinbridge-scores-cn/catalog.json --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
           fi
@@ -69,4 +79,4 @@ jobs:
         run: python3 -I tools/build_mainland_mirror.py --output "$RUNNER_TEMP/qinbridge-mirror" --verify-url "$MIRROR_URL"
       - name: Record verified mirror
         run: |
-          printf 'Chinese scores and catalog verified through public HTTPS.\n\nSource commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Chinese solo scores, ensembles and their catalogs verified through public HTTPS.\n\nSource commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,4 @@
+# Ensemble object names are SHA-256 hashes of their exact bytes.
+ensembles/*.json -text
+ensembles/*.mid binary
+ensembles/catalog.json text eol=lf

@@ -1,0 +1,134 @@
+{
+  "format": "qinbridge.ensemble",
+  "version": 1,
+  "title": "雨檐与远钟",
+  "games": [
+    "genshin",
+    "petit-planet",
+    "delta-force"
+  ],
+  "sections": [
+    {
+      "name": "檐下问答",
+      "beats": 8,
+      "bpm": 96
+    },
+    {
+      "name": "水洼里的脚步",
+      "beats": 16,
+      "bpm": 108
+    },
+    {
+      "name": "拱桥两岸",
+      "beats": 8,
+      "bpm": 108
+    },
+    {
+      "name": "骤雨",
+      "beats": 16,
+      "bpm": 120
+    },
+    {
+      "name": "远钟独白",
+      "beats": 8,
+      "bpm": 90
+    },
+    {
+      "name": "灯影重逢",
+      "beats": 16,
+      "bpm": 108
+    },
+    {
+      "name": "旧句重唱",
+      "beats": 8,
+      "bpm": 96
+    },
+    {
+      "name": "檐雨初停",
+      "beats": 8,
+      "bpm": 82
+    }
+  ],
+  "parts": [
+    {
+      "name": "檐雨",
+      "instrument": "auto",
+      "segments": [
+        {
+          "section": 1,
+          "track": 2,
+          "exit": 4
+        },
+        {
+          "section": 2,
+          "track": 2
+        },
+        {
+          "section": 3,
+          "track": 2
+        },
+        {
+          "section": 4,
+          "track": 2
+        },
+        {
+          "section": 6,
+          "track": 2
+        },
+        {
+          "section": 7,
+          "track": 3,
+          "source": 1,
+          "enter": 4
+        },
+        {
+          "section": 8,
+          "track": 2
+        }
+      ]
+    },
+    {
+      "name": "远钟",
+      "instrument": "auto",
+      "segments": [
+        {
+          "section": 1,
+          "track": 3,
+          "enter": 4
+        },
+        {
+          "section": 2,
+          "track": 3
+        },
+        {
+          "section": 3,
+          "track": 3,
+          "enter": 4
+        },
+        {
+          "section": 4,
+          "track": 3
+        },
+        {
+          "section": 5,
+          "track": 3
+        },
+        {
+          "section": 6,
+          "track": 3
+        },
+        {
+          "section": 7,
+          "track": 2,
+          "source": 1,
+          "exit": 4
+        },
+        {
+          "section": 8,
+          "track": 3
+        }
+      ]
+    }
+  ],
+  "midi": "3a9cb3448a44e8b1156b4fb44310e6a6a0903a40fc9f7286d0aca89f2d6cd442"
+}

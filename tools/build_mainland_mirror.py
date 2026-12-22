@@ -1,4 +1,4 @@
-"""Prepare and verify the Chinese-only public mirror; credentials are handled by CI."""
+"""Prepare and verify the public mirror for Chinese solo scores and ensemble arrangements."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,8 @@ from urllib.parse import quote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_scores import ROOT, SCORE_BYTES, CATALOG_BYTES, MAX_SCORES, TOTAL_BYTES, require, score_path, validate_score, catalog_entry
+
+from build_ensembles import payload as ensemble_payload
 
 WORKERS = 16
 
@@ -42,6 +44,8 @@ def build(source: Path, output: Path) -> int:
     catalog = (json.dumps({"format": "qinbridge.catalog", "version": 1, "scores": entries},
                           ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     require(len(catalog) <= CATALOG_BYTES and total + len(catalog) <= TOTAL_BYTES, "Mirror exceeds byte limit")
+    ensembles = ensemble_payload(source, maximum=TOTAL_BYTES - total - len(catalog))
+    files.extend(("ensembles/" + name, raw) for name, raw in ensembles.items())
     # Validate every score before writing any uploadable output.
     (output / "scores").mkdir(parents=True)
     for relative, raw in files:
@@ -90,6 +94,7 @@ def verify(output: Path, base_url: str, *, stage_changes: Path | None = None) ->
         score_path(entry["file"])
         require(entry["language"] == "zh-CN", "Unexpected mirror language")
     paths = ["catalog.json", *(entry["file"] for entry in catalog["scores"])]
+    paths.extend("ensembles/" + name for name in ensemble_payload(output))
 
     def compare(batch):
         # Each worker owns its connection and reuses it for successive downloads.
@@ -128,12 +133,12 @@ def main():
     if args.verify_url:
         count = verify(args.output, args.verify_url, stage_changes=args.stage_changes)
         if args.stage_changes is None:
-            print(f"Verified {count} Chinese scores and the Chinese catalog through public HTTPS")
+            print(f"Verified {count} Chinese solo scores, ensembles and their catalogs through public HTTPS")
     elif args.stage_changes is not None:
         parser.error("--stage-changes requires --verify-url")
     else:
         count = build(ROOT, args.output)
-        print(f"Prepared {count} Chinese scores and one catalog; no English scores or source notes")
+        print(f"Prepared {count} Chinese solo scores, ensembles and their catalogs; no English solo scores or source notes")
 
 
 if __name__ == "__main__":

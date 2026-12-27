@@ -59,15 +59,15 @@ Submit scores through **Pull Requests**. Report bugs, suggestions, or questions 
 
 ## 中国大陆备用下载源
 
-GitHub 是主下载源。中文镜像的自定义域名尚未开放，目前请使用 GitHub 下载。单人曲库按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。合奏曲库使用独立的 `ensembles/` 目录，镜像保留原始文件内容和文件名。
+GitHub 是主下载源。中国大陆无法直连时，可使用[雨云中文镜像](https://qinbridge-scores-cn.cn-nb1.rains3.com/catalog.json)。单人曲库按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。合奏曲库使用独立的 `ensembles/` 目录，镜像保留原始文件内容和文件名。
 
-镜像开启防盗链。琴桥从自定义域名下载文件，后台同步工作流通过存储桶的 HTTPS 地址独立校验。两者在请求单人目录、合奏目录和曲谱时均发送 `Referer: https://objectstorage-download.dzxh-tx.cn/`。浏览器直接打开文件链接或旧版客户端未发送该请求头时，镜像会返回 HTTP 403。
+镜像无需提供 Referer。琴桥客户端的雨云备用下载使用 HTTP 明文，传输内容可能被查看或修改。如需加密传输，可选择 GitHub 官方仓库或自定义 HTTPS 镜像。后台同步和校验始终使用 HTTPS。
 
 工作流 [Sync mainland score mirror](https://github.com/DZXH-TX/QinBridge-Scores/actions/workflows/sync-mainland-mirror.yml) 在 `main` 更新曲谱、同步工具或自动合并曲谱后运行，也提供 `Run workflow` 手动入口。每次从最新 `main` 生成中文目录，经公开 HTTPS 连接逐份比对目录和曲谱。最多并发下载 16 份，遇到暂时性网络错误会重试两次。
 
 内容一致时跳过上传。发现缺失或内容不同的文件时，先上传有变化的曲谱，再发布有变化的目录，最后重新核对全部公开文件。移出目录的歌曲不再列出，同步过程不会删除远端文件。同一时间只执行一个同步任务，单次限时 60 分钟。
 
-维护者在仓库的 Actions Secrets 中配置此镜像桶的 `RAINYUN_MIRROR_ACCESS_KEY_ID` 与 `RAINYUN_MIRROR_SECRET_ACCESS_KEY`。密钥仅在上传步骤使用。镜像下载地址为 `https://objectstorage-download.dzxh-tx.cn/`，仅上传时使用的 S3 端点为 `https://cn-nb1.rains3.com`。
+维护者在仓库的 Actions Secrets 中配置此镜像桶的 `RAINYUN_MIRROR_ACCESS_KEY_ID` 与 `RAINYUN_MIRROR_SECRET_ACCESS_KEY`。密钥仅在上传步骤使用。镜像校验地址为 `https://qinbridge-scores-cn.cn-nb1.rains3.com/`，仅上传时使用的 S3 端点为 `https://cn-nb1.rains3.com`。
 
 ## 写出第一份乐谱
 

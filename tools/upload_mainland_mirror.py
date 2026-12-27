@@ -6,7 +6,6 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_mainland_mirror import MIRROR_HOST
 from validate_scores import require, score_path
 
 ENDPOINT = "https://cn-nb1.rains3.com"
@@ -14,11 +13,9 @@ BUCKET = "qinbridge-scores-cn"
 CATALOGS = ("ensembles/catalog.json", "catalog.json")
 
 
-def set_source(request, **kwargs):
-    # Rainyun also checks Referer on authenticated writes. Keep it on the fixed S3 endpoint.
+def check_destination(request, **kwargs):
     require(request.method == "PUT" and request.url.startswith(f"{ENDPOINT}/{BUCKET}/"),
             "Unexpected mirror upload destination")
-    request.headers["Referer"] = f"https://{MIRROR_HOST}/"
 
 
 def storage_client():
@@ -33,7 +30,7 @@ def storage_client():
     client = get_session().create_client("s3", endpoint_url=ENDPOINT, region_name="us-east-1", config=config,
                                          aws_access_key_id=os.environ["AWS_ACCESS_KEY_ID"],
                                          aws_secret_access_key=os.environ["AWS_SECRET_ACCESS_KEY"])
-    client.meta.events.register("before-sign.s3.PutObject", set_source)
+    client.meta.events.register("before-sign.s3.PutObject", check_destination)
     return client
 
 

@@ -34,7 +34,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      MIRROR_URL: https://objectstorage-download.dzxh-tx.cn/
+      # Check the storage origin independently of the client-facing domain.
+      MIRROR_URL: https://qinbridge-scores-cn.cn-nb1.rains3.com/
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -88,4 +89,4 @@ jobs:
         run: python3 -I tools/build_mainland_mirror.py --output "$RUNNER_TEMP/qinbridge-mirror" --verify-url "$MIRROR_URL"
       - name: Record verified mirror
         run: |
-          printf 'Chinese solo scores, ensembles and their catalogs verified through public HTTPS.\n\nSource commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Chinese solo scores, ensembles and their catalogs verified through the storage origin over HTTPS.\n\nSource commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

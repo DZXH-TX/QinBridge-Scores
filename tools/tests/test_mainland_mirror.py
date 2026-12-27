@@ -72,7 +72,7 @@ class MainlandMirrorTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "fresh"):
                     verify(output, url, stage_changes=changes)
 
-    def test_referer_is_limited_to_the_official_https_root(self):
+    def test_referer_is_limited_to_official_https_roots(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(mirror, "HTTPSConnection") as factory:
             output = Path(tmp) / "payload"
             folder = Path(tmp) / "scores/genshin"
@@ -83,14 +83,16 @@ class MainlandMirrorTests(unittest.TestCase):
             connection = factory.return_value
             response = connection.getresponse.return_value.__enter__.return_value
             response.status = 404
-            for i, url in enumerate((official, official.upper().rstrip("/") + ":443/",
-                                     "https://example.com/", official.rstrip("/") + ".example.com/",
-                                     official.rstrip("/") + ":8443/", official + "other/")):
+            storage = "https://qinbridge-scores-cn.cn-nb1.rains3.com/"
+            allowed = (official, official.upper().rstrip("/") + ":443/", storage)
+            other = ("https://example.com/", official.rstrip("/") + ".example.com/",
+                     official.rstrip("/") + ":8443/", official + "other/", storage + "other/")
+            for i, url in enumerate(allowed + other):
                 connection.request.reset_mock()
                 verify(output, url, stage_changes=Path(tmp) / str(i))
                 self.assertEqual(2, connection.request.call_count)
                 for call in connection.request.call_args_list:
-                    self.assertEqual(official if i < 2 else None, call.kwargs["headers"].get("Referer"))
+                    self.assertEqual(official if url in allowed else None, call.kwargs["headers"].get("Referer"))
             for status in (302, 403):
                 response.status = status
                 changes = Path(tmp) / "blocked"

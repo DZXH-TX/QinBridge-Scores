@@ -59,9 +59,9 @@ Submit scores through **Pull Requests**. Report bugs, suggestions, or questions 
 
 ## 中国大陆备用下载源
 
-GitHub 是主下载源。中国大陆无法直连时，可在琴桥中切换到中文镜像。单人曲库按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。合奏曲库使用独立的 `ensembles/` 目录，镜像保留原始文件内容和文件名。
+GitHub 是主下载源。中文镜像的自定义域名尚未开放，目前请使用 GitHub 下载。单人曲库按 `language` 筛选中文曲谱，沿用 GitHub 的游戏目录和文件名，另生成一份中文索引。合奏曲库使用独立的 `ensembles/` 目录，镜像保留原始文件内容和文件名。
 
-镜像开启防盗链。琴桥和同步工作流从该域名下载单人目录、合奏目录和曲谱时，均发送 `Referer: https://objectstorage-download.dzxh-tx.cn/`。浏览器直接打开文件链接或旧版客户端未发送该请求头时，镜像会返回 HTTP 403。
+镜像开启防盗链。琴桥从自定义域名下载文件，后台同步工作流通过存储桶的 HTTPS 地址独立校验。两者在请求单人目录、合奏目录和曲谱时均发送 `Referer: https://objectstorage-download.dzxh-tx.cn/`。浏览器直接打开文件链接或旧版客户端未发送该请求头时，镜像会返回 HTTP 403。
 
 工作流 [Sync mainland score mirror](https://github.com/DZXH-TX/QinBridge-Scores/actions/workflows/sync-mainland-mirror.yml) 在 `main` 更新曲谱、同步工具或自动合并曲谱后运行，也提供 `Run workflow` 手动入口。每次从最新 `main` 生成中文目录，经公开 HTTPS 连接逐份比对目录和曲谱。最多并发下载 16 份，遇到暂时性网络错误会重试两次。
 

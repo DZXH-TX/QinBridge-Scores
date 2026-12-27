@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
+      # Check the storage origin independently of the client-facing domain.
       MIRROR_URL: https://qinbridge-scores-cn.cn-nb1.rains3.com/
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -56,11 +57,20 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.RAINYUN_MIRROR_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.RAINYUN_MIRROR_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: us-east-1
+          AWS_RETRY_MODE: standard
+          AWS_MAX_ATTEMPTS: '6'
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
           test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" || { echo '::error::Configure the two RAINYUN_MIRROR secrets before running the mirror.'; exit 1; }
           aws configure set default.s3.addressing_style path
+          aws configure set default.s3.preferred_transfer_client classic
+          aws configure set default.s3.max_concurrent_requests 4
+          upload_catalog() {
+            aws --endpoint-url https://cn-nb1.rains3.com --cli-read-timeout 180 s3api put-object \
+              --bucket qinbridge-scores-cn --key "$1" --body "$RUNNER_TEMP/changes/$1" \
+              --content-type 'application/json; charset=utf-8' --cache-control no-cache >/dev/null
+          }
           if [ -d "$RUNNER_TEMP/changes/scores" ]; then
             aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/scores/" s3://qinbridge-scores-cn/scores/ --recursive --exclude '*' --include '*.qinscore' --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
           fi
@@ -68,15 +78,15 @@ jobs:
             aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/ensembles/" s3://qinbridge-scores-cn/ensembles/ --recursive --exclude '*' --include '*.mid' --content-type 'audio/midi' --cache-control 'public, max-age=31536000, immutable' --only-show-errors
             aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/ensembles/" s3://qinbridge-scores-cn/ensembles/ --recursive --exclude '*' --include '*.json' --exclude 'catalog.json' --content-type 'application/json; charset=utf-8' --cache-control 'public, max-age=31536000, immutable' --only-show-errors
             if [ -f "$RUNNER_TEMP/changes/ensembles/catalog.json" ]; then
-              aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/ensembles/catalog.json" s3://qinbridge-scores-cn/ensembles/catalog.json --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
+              upload_catalog ensembles/catalog.json
             fi
           fi
           if [ -f "$RUNNER_TEMP/changes/catalog.json" ]; then
-            aws --endpoint-url https://cn-nb1.rains3.com s3 cp "$RUNNER_TEMP/changes/catalog.json" s3://qinbridge-scores-cn/catalog.json --content-type 'application/json; charset=utf-8' --cache-control no-cache --only-show-errors
+            upload_catalog catalog.json
           fi
       - name: Verify public downloads after upload
         if: steps.compare.outputs.changed == 'true'
         run: python3 -I tools/build_mainland_mirror.py --output "$RUNNER_TEMP/qinbridge-mirror" --verify-url "$MIRROR_URL"
       - name: Record verified mirror
         run: |
-          printf 'Chinese solo scores, ensembles and their catalogs verified through public HTTPS.\n\nSource commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Chinese solo scores, ensembles and their catalogs verified through the storage origin over HTTPS.\n\nSource commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

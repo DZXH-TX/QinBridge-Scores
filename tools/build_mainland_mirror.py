@@ -17,8 +17,6 @@ from validate_scores import ROOT, SCORE_BYTES, CATALOG_BYTES, MAX_SCORES, TOTAL_
 from build_ensembles import payload as ensemble_payload
 
 WORKERS = 16
-MIRROR_HOST = "objectstorage-download.dzxh-tx.cn"
-STORAGE_HOST = "qinbridge-scores-cn.cn-nb1.rains3.com"
 
 
 def build(source: Path, output: Path) -> int:
@@ -89,8 +87,6 @@ def verify(output: Path, base_url: str, *, stage_changes: Path | None = None) ->
     require(uri.scheme == "https" and uri.hostname and uri.username is None and uri.password is None
             and not uri.query and not uri.fragment, "Verification requires an HTTPS mirror root")
     headers = {"Accept-Encoding": "identity", "Cache-Control": "no-cache"}
-    if uri.hostname in (MIRROR_HOST, STORAGE_HOST) and uri.port in (None, 443) and uri.path in ("", "/"):
-        headers["Referer"] = f"https://{MIRROR_HOST}/"
     if stage_changes is not None:
         require(not stage_changes.exists(), "Use a fresh directory for changed files")
     catalog_raw = (output / "catalog.json").read_bytes()

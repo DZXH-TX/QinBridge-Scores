@@ -151,10 +151,10 @@ class EnsembleTests(unittest.TestCase):
             with patch.object(mirror, "HTTPSConnection"), patch.object(
                     mirror, "matches", side_effect=lambda c, path, raw, headers:
                     not path.endswith((".mid", "/ensembles/catalog.json"))) as compare:
-                root_url = "https://objectstorage-download.dzxh-tx.cn/"
+                root_url = "https://qinbridge-scores-cn.cn-nb1.rains3.com/"
                 mirror.verify(output, root_url, stage_changes=changes)
                 for call in compare.call_args_list:
-                    self.assertEqual(root_url, call.args[3]["Referer"])
+                    self.assertNotIn("Referer", call.args[3])
                 self.assertEqual({"catalog.json", sha256(smf).hexdigest() + ".mid"},
                                  {p.name for p in (changes / "ensembles").iterdir()})
             (folder / "catalog.json").write_bytes(b"{}")

@@ -10,17 +10,17 @@ import upload_mainland_mirror as mirror
 
 
 class MirrorUploadTests(unittest.TestCase):
-    def test_source_is_bound_to_the_storage_endpoint(self):
+    def test_only_the_storage_endpoint_is_signed_and_no_referer_is_added(self):
         prefix = "https://cn-nb1.rains3.com/qinbridge-scores-cn/"
         for key in ("catalog.json", "scores/genshin/test.qinscore", "ensembles/catalog.json"):
             request = SimpleNamespace(method="PUT", url=prefix + key, headers={})
-            mirror.set_source(request)
-            self.assertEqual("https://objectstorage-download.dzxh-tx.cn/", request.headers["Referer"])
+            mirror.check_destination(request)
+            self.assertNotIn("Referer", request.headers)
         for url in (prefix.replace("https:", "http:"), prefix.replace(".com/", ".com.example.org/"),
                     prefix.replace("-cn/", "-other/")):
             request = SimpleNamespace(method="PUT", url=url, headers={})
             with self.assertRaises(ValueError):
-                mirror.set_source(request)
+                mirror.check_destination(request)
             self.assertFalse(request.headers)
 
     def test_objects_finish_before_catalogs_and_keep_content_metadata(self):

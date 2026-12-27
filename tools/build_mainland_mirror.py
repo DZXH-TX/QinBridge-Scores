@@ -44,7 +44,7 @@ def build(source: Path, output: Path) -> int:
         entries.append(entry)
         files.append((relative, raw))
     catalog = (json.dumps({"format": "qinbridge.catalog", "version": 1, "scores": entries},
-                          ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                          ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     require(len(catalog) <= CATALOG_BYTES and total + len(catalog) <= TOTAL_BYTES, "Mirror exceeds byte limit")
     ensembles = ensemble_payload(source, maximum=TOTAL_BYTES - total - len(catalog))
     files.extend(("ensembles/" + name, raw) for name, raw in ensembles.items())

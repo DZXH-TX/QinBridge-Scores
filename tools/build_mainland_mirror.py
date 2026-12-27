@@ -17,6 +17,7 @@ from validate_scores import ROOT, SCORE_BYTES, CATALOG_BYTES, MAX_SCORES, TOTAL_
 from build_ensembles import payload as ensemble_payload
 
 WORKERS = 16
+MIRROR_HOST = "objectstorage-download.dzxh-tx.cn"
 
 
 def build(source: Path, output: Path) -> int:
@@ -55,11 +56,11 @@ def build(source: Path, output: Path) -> int:
     return len(entries)
 
 
-def matches(connection, path, expected):
+def matches(connection, path, expected, headers):
     """Missing objects are upload candidates. Network and permission errors must stop publication."""
     for attempt in range(3):
         try:
-            connection.request("GET", path, headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
+            connection.request("GET", path, headers=headers)
             with connection.getresponse() as response:
                 if response.status == 200:
                     data = response.read(len(expected) + 1)
@@ -86,6 +87,9 @@ def verify(output: Path, base_url: str, *, stage_changes: Path | None = None) ->
     uri = urlsplit(base_url)
     require(uri.scheme == "https" and uri.hostname and uri.username is None and uri.password is None
             and not uri.query and not uri.fragment, "Verification requires an HTTPS mirror root")
+    headers = {"Accept-Encoding": "identity", "Cache-Control": "no-cache"}
+    if uri.hostname == MIRROR_HOST and uri.port in (None, 443) and uri.path in ("", "/"):
+        headers["Referer"] = f"https://{MIRROR_HOST}/"
     if stage_changes is not None:
         require(not stage_changes.exists(), "Use a fresh directory for changed files")
     catalog_raw = (output / "catalog.json").read_bytes()
@@ -103,7 +107,7 @@ def verify(output: Path, base_url: str, *, stage_changes: Path | None = None) ->
             changed = []
             for relative in batch:
                 path = uri.path.rstrip("/") + "/" + quote(relative, safe="/")
-                if not matches(connection, path, (output / relative).read_bytes()):
+                if not matches(connection, path, (output / relative).read_bytes(), headers):
                     require(stage_changes is not None, "Public mirror differs from the validated payload: " + relative)
                     changed.append(relative)
             return changed

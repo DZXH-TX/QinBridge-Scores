@@ -72,6 +72,32 @@ class MainlandMirrorTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "fresh"):
                     verify(output, url, stage_changes=changes)
 
+    def test_referer_is_limited_to_the_official_https_root(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(mirror, "HTTPSConnection") as factory:
+            output = Path(tmp) / "payload"
+            folder = Path(tmp) / "scores/genshin"
+            folder.mkdir(parents=True)
+            (folder / "score.qinscore").write_bytes(sample("Score"))
+            build(Path(tmp), output)
+            official = "https://objectstorage-download.dzxh-tx.cn/"
+            connection = factory.return_value
+            response = connection.getresponse.return_value.__enter__.return_value
+            response.status = 404
+            for i, url in enumerate((official, official.upper().rstrip("/") + ":443/",
+                                     "https://example.com/", official.rstrip("/") + ".example.com/",
+                                     official.rstrip("/") + ":8443/", official + "other/")):
+                connection.request.reset_mock()
+                verify(output, url, stage_changes=Path(tmp) / str(i))
+                self.assertEqual(2, connection.request.call_count)
+                for call in connection.request.call_args_list:
+                    self.assertEqual(official if i < 2 else None, call.kwargs["headers"].get("Referer"))
+            for status in (302, 403):
+                response.status = status
+                changes = Path(tmp) / "blocked"
+                with self.assertRaisesRegex(ValueError, f"HTTP {status}"):
+                    verify(output, official, stage_changes=changes)
+                self.assertFalse(changes.exists())
+
     def test_transient_retries_are_bounded_and_errors_never_stage_uploads(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(mirror, "HTTPSConnection") as factory, patch.object(mirror.time, "sleep") as sleep:
             output, changes = Path(tmp) / "payload", Path(tmp) / "changes"

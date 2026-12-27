@@ -145,6 +145,20 @@ class MainlandMirrorTests(unittest.TestCase):
                                "file": "scores/genshin/中文 #1.qinscore", "language": "zh-CN", "game": ["genshin"]}],
                              json.loads((output / "catalog.json").read_bytes())["scores"])
 
+    def test_mirror_catalog_is_compact_utf8_without_changing_titles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "scores/genshin"
+            folder.mkdir(parents=True)
+            title = "标题  A, B: C"
+            (folder / "song.qinscore").write_bytes(sample(title))
+            build(root, root / "payload")
+            raw = (root / "payload/catalog.json").read_bytes()
+            self.assertEqual([title], [item["title"] for item in json.loads(raw)["scores"]])
+            self.assertIn(title.encode("utf-8"), raw)
+            self.assertEqual(1, raw.count(b"\n"))
+            self.assertTrue(raw.startswith(b'{"format":"qinbridge.catalog","version":1,"scores":['))
+
     def test_invalid_score_leaves_no_uploadable_payload(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

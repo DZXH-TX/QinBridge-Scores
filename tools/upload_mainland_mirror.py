@@ -78,4 +78,8 @@ if __name__ == "__main__":
         response = getattr(error, "response", {})
         status = response.get("ResponseMetadata", {}).get("HTTPStatusCode")
         detail = f" (HTTP {status})" if isinstance(status, int) else ""
+        code = response.get("Error", {}).get("Code")
+        if code in ("SlowDown", "RequestTimeout", "ServiceUnavailable", "AccessDenied", "IncompleteBody",
+                    "SignatureDoesNotMatch", "EntityTooLarge", "QuotaExceeded"):
+            detail += f" [{code}]"
         raise SystemExit(f"Mirror upload failed: {type(error).__name__}{detail}") from None
